@@ -106,7 +106,7 @@ def vet_breed(
             print(f"{pet_id} breed pure")
             return False
         # Make sure type and breed matches
-        if breed_id_to_name[breed1][1] != type:
+        if breed1 != 307 and breed_id_to_name[breed1][1] != type:
             print(f"{pet_id} breed type")
             return False
         # Make sure breed bins are correct
