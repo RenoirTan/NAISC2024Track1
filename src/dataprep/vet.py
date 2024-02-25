@@ -13,11 +13,11 @@ def any_none(vars: t.Iterable[t.Any]) -> bool:
     return any(map(lambda var: var is None, vars))
 
 
-def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[int], bool]) -> t.List[int]:
+def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[int], bool]) -> t.List[str]:
     return list(filter(lambda i: not ok(i), pets_df.index))
 
 
-def vet_age(pets_df: pd.DataFrame) -> t.List[int]:
+def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: int) -> bool:
         age = pets_df["Age"][i]
         age_name = pets_df["AgeBins"][i]
@@ -41,7 +41,7 @@ def vet_age(pets_df: pd.DataFrame) -> t.List[int]:
     return bad_indices(pets_df, ok)
 
 
-def vet_fee(pets_df: pd.DataFrame) -> t.List[int]:
+def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: int) -> bool:
         fee = pets_df["Fee"][i]
         fee_bins = pets_df["FeeBins"][i]
@@ -63,7 +63,7 @@ def vet_breed(
     pets_df: pd.DataFrame,
     breed_id_to_name: t.Dict[int, t.Tuple[str, int]],
     breed_name_to_id: t.Dict[str, t.Tuple[int, int]]
-) -> t.List[int]:
+) -> t.List[str]:
     breed_ids = set(breed_id_to_name.keys())
     breed_names = set(breed_name_to_id.keys())
     def ok(i: int) -> bool:
@@ -128,7 +128,7 @@ def vet_breed(
     return bad_indices(pets_df, ok)
 
 
-def vet_gender(pets_df: pd.DataFrame) -> t.List[int]:
+def vet_gender(pets_df: pd.DataFrame) -> t.List[str]:
     """
     Get a list of pets with invalid gender values.
     """
