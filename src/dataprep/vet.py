@@ -162,3 +162,20 @@ def vet_state(
             return False
         return True
     return bad_indices(pets_df, ok)
+
+
+def vet_video(pets_df: pd.DataFrame) -> t.List[str]:
+    def ok(i: str) -> bool:
+        video_amt = pets_df["VideoAmt"][i]
+        video_amt_bins = pets_df["VideoAmtBins"][i]
+        if any_none([video_amt, video_amt_bins]):
+            return False
+        if video_amt < 0:
+            return False
+        elif video_amt == 0:
+            return video_amt_bins == "0"
+        elif video_amt == 1:
+            return video_amt_bins == "1"
+        else:
+            return video_amt_bins == ">=2"
+    return bad_indices(pets_df, ok)
