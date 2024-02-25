@@ -4,10 +4,14 @@ be used for data sanitisation later down the line.
 """
 
 
+import typing as t
+
 import pandas as pd
 
 
-def create_breed_maps(breed_labels_df: pd.DataFrame):
+def create_breed_maps(
+    breed_labels_df: pd.DataFrame
+) -> t.Tuple[t.Dict[int, t.Tuple[str, int]], t.Dict[str, t.Tuple[int, int]]]:
     breed_id_to_name = {}
     breed_name_to_id = {}
     for i in breed_labels_df.index:
@@ -19,7 +23,9 @@ def create_breed_maps(breed_labels_df: pd.DataFrame):
     return breed_id_to_name, breed_name_to_id
 
 
-def create_color_maps(color_labels_df: pd.DataFrame):
+def create_color_maps(
+    color_labels_df: pd.DataFrame
+) -> t.Tuple[t.Dict[int, str], t.Dict[str, int]]:
     color_id_to_name = {}
     color_name_to_id = {}
     for i in color_labels_df.index:
@@ -30,7 +36,9 @@ def create_color_maps(color_labels_df: pd.DataFrame):
     return color_id_to_name, color_name_to_id
 
 
-def create_state_maps(state_labels_df: pd.DataFrame):
+def create_state_maps(
+    state_labels_df: pd.DataFrame
+) -> t.Tuple[t.Dict[int, str], t.Dict[str, int]]:
     state_id_to_name = {}
     state_name_to_id = {}
     for i in state_labels_df.index:
