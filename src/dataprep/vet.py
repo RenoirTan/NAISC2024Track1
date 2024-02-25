@@ -63,10 +63,10 @@ def vet_breed(
     pets_df: pd.DataFrame,
     breed_id_to_name: t.Dict[int, t.Tuple[str, int]],
     breed_name_to_id: t.Dict[str, t.Tuple[int, int]]
-) -> t.List[str]:
+) -> t.List[t.Tuple[str, t.List[str]]]:
     breed_ids = set(breed_id_to_name.keys())
     breed_names = set(breed_name_to_id.keys())
-    def ok(i: int) -> bool:
+    def problems(i: str) -> t.List[str]:
         pet_id = i
         breed1 = pets_df["Breed1"][i]
         breed2 = pets_df["Breed2"][i]
@@ -76,23 +76,20 @@ def vet_breed(
         breed_pure = pets_df["BreedPure"][i]
         breed_name = pets_df["BreedName"][i]
         breed_bins_name = pets_df["BreedBinsName"][i]
+        probs = []
         if any_none(
             [breed1, breed2, type, type_name, breed_bins, breed_pure, breed_name, breed_bins_name]
         ):
-            print(f"{pet_id} None")
-            return False
+            probs.append("none")
         # Make sure type is 1 (dog) or 2 (cat)
         if not (type == 1 or type == 2):
-            print(f"{pet_id} type")
-            return False
+            probs.append("type")
         # Make sure that type name matches type
-        if [None, "Dog", "Cat"][type] != type_name:
-            print(f"{pet_id} type name")
-            return False
+        if "type" not in probs and [None, "Dog", "Cat"][type] != type_name:
+            probs.append("type name")
         # Check if breed is in list of breeds
         if breed1 not in breed_ids:
-            print(f"{pet_id} breed1")
-            return False
+            probs.append("breed1")
         # Check if breed purity matches breed ids
         """
         if not (
@@ -103,29 +100,28 @@ def vet_breed(
         ):
         """
         if (not (breed2 == 0 or breed1 == breed2)) and breed_pure == "Y":
-            print(f"{pet_id} breed pure")
-            return False
+            probs.append("breed pure")
         # Make sure type and breed matches
-        if breed1 != 307 and breed_id_to_name[breed1][1] != type:
-            print(f"{pet_id} breed type")
-            return False
+        if "breed1" not in probs and breed1 != 307 and breed_id_to_name[breed1][1] != type:
+            probs.append("breed type")
         # Make sure breed bins are correct
         if breed1 in {307, 266, 265, 299, 264, 292}:
             if str(breed1) != breed_bins:
-                print(f"{pet_id} breed bins")
-                return False
-            if breed_id_to_name[breed1][0] != breed_bins_name:
-                print(f"{pet_id} breed bins names")
-                return False
+                probs.append("breed bins")
+            if "breed1" not in probs and breed_id_to_name[breed1][0] != breed_bins_name:
+                probs.append("breed bins name")
         elif breed_bins != "Others" or breed_bins_name != "Others":
-            print(f"{pet_id} breed others")
-            return False
+            probs.append("breed others")
         # Make sure breed name matches
-        if breed_id_to_name[breed1][0] != breed_name:
-            print(f"{pet_id} breed name")
-            return False
-        return True
-    return bad_indices(pets_df, ok)
+        if "breed1" not in probs and breed_id_to_name[breed1][0] != breed_name:
+            probs.append("breed name")
+        return probs
+    bad = []
+    for i in pets_df.index:
+        probs = problems(i)
+        if len(probs) >= 1:
+            bad.append((i, probs))
+    return bad
 
 
 def vet_gender(pets_df: pd.DataFrame) -> t.List[str]:
