@@ -13,12 +13,12 @@ def any_none(vars: t.Iterable[t.Any]) -> bool:
     return any(map(lambda var: var is None, vars))
 
 
-def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[int], bool]) -> t.List[str]:
+def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[str], bool]) -> t.List[str]:
     return list(filter(lambda i: not ok(i), pets_df.index))
 
 
 def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
-    def ok(i: int) -> bool:
+    def ok(i: str) -> bool:
         age = pets_df["Age"][i]
         age_name = pets_df["AgeBins"][i]
         if age is None or age_name is None:
@@ -42,7 +42,7 @@ def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
 
 
 def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
-    def ok(i: int) -> bool:
+    def ok(i: str) -> bool:
         fee = pets_df["Fee"][i]
         fee_bins = pets_df["FeeBins"][i]
         if fee is None or fee_bins is None:
@@ -129,7 +129,7 @@ def vet_gender(pets_df: pd.DataFrame) -> t.List[str]:
     Get a list of pets with invalid gender values.
     """
     
-    def ok(i: int) -> bool:
+    def ok(i: str) -> bool:
         gender = pets_df["Gender"][i]
         gender_name = pets_df["GenderName"][i]
         return (
