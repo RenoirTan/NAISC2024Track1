@@ -4,6 +4,7 @@ them.
 """
 
 
+import math
 import re
 import typing as t
 
@@ -11,7 +12,7 @@ import pandas as pd
 
 
 def any_none(vars: t.Iterable[t.Any]) -> bool:
-    return any(map(lambda var: var is None, vars))
+    return any(map(lambda var: type(var) == float and math.isnan(var), vars))
 
 
 def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[str], bool]) -> t.List[str]:
@@ -22,7 +23,7 @@ def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         age = pets_df["Age"][i]
         age_name = pets_df["AgeBins"][i]
-        if age is None or age_name is None:
+        if any_none([age, age_name]):
             return False
         if 0 <= age < 2:
             return age_name == "[  0,  2)"
@@ -46,7 +47,7 @@ def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         fee = pets_df["Fee"][i]
         fee_bins = pets_df["FeeBins"][i]
-        if fee is None or fee_bins is None:
+        if any_none([fee, fee_bins]):
             return False
         if fee == 0:
             return fee_bins == "0"
