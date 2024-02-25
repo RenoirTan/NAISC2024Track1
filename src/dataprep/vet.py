@@ -11,8 +11,12 @@ import typing as t
 import pandas as pd
 
 
+def is_none(value: t.Any) -> bool:
+    return value is None or (type(value) == float and math.isnan(value))
+
+
 def any_none(vars: t.Iterable[t.Any]) -> bool:
-    return any(map(lambda var: type(var) == float and math.isnan(var), vars))
+    return any(map(lambda var: is_none(var), vars))
 
 
 def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[str], bool]) -> t.List[str]:
@@ -386,11 +390,14 @@ def is_name(name: str) -> bool:
     Check if `name` is an actual name, not like "2 cats". This is more of a
     heuristic than anything. Might bring in `nltk`.
     """
+    if type(name) == str:
+        name = name.lower()
     return not (
+        is_none(name) or
+        name == "nan" or
         NO_NAME_REGEX.match(name) is not None or
         COUNT_PETS_REGEX.match(name) is not None or
-        NONE_REGEX.match(name) is not None or
-        name == "nan"
+        NONE_REGEX.match(name) is not None
     )
 
 def vet_names(pets_df: pd.DataFrame) -> t.List[str]:
@@ -400,6 +407,5 @@ def vet_names(pets_df: pd.DataFrame) -> t.List[str]:
         if name_or_no not in {"Y", "N"}:
             return False
         name_or_no = True if name_or_no == "Y" else False
-        name = name.lower()
         return is_name(name) == name_or_no
     return bad_indices(pets_df, ok)
