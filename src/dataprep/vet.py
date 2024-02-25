@@ -4,6 +4,7 @@ them.
 """
 
 
+import re
 import typing as t
 
 import pandas as pd
@@ -374,3 +375,30 @@ vet_dewormed = named_classes_vetter(DEWORMED_NAMES, "Dewormed", "DewormedName")
 
 STERILIZED_NAMES = [None, "Yes", "No", "Not Sure"]
 vet_sterilized = named_classes_vetter(STERILIZED_NAMES, "Sterilized", "SterilizedName")
+
+
+NO_NAME_REGEX = re.compile(r"no\s+name")
+NONE_REGEX = re.compile(r"^none")
+COUNT_PETS_REGEX = re.compile(r"^\d+") # check for names like "3 puppies need home"
+def is_name(name: str) -> bool:
+    """
+    Check if `name` is an actual name, not like "2 cats". This is more of a
+    heuristic than anything. Might bring in `nltk`.
+    """
+    return not (
+        NO_NAME_REGEX.match(name) is not None or
+        COUNT_PETS_REGEX.match(name) is not None or
+        NONE_REGEX.match(name) is not None or
+        name == "nan"
+    )
+
+def vet_names(pets_df: pd.DataFrame) -> t.List[str]:
+    def ok(i: str) -> bool:
+        name = str(pets_df["Name"][i])
+        name_or_no = pets_df["NameorNO"][i]
+        if name_or_no not in {"Y", "N"}:
+            return False
+        name_or_no = True if name_or_no == "Y" else False
+        name = name.lower()
+        return is_name(name) == name_or_no
+    return bad_indices(pets_df, ok)
