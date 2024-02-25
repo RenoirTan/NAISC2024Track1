@@ -37,6 +37,23 @@ def vet_age(pets_df: pd.DataFrame) -> t.List[int]:
     return bad_indices(pets_df, ok)
 
 
+def vet_fee(pets_df: pd.DataFrame) -> t.List[int]:
+    def ok(i: int) -> bool:
+        fee = pets_df["Fee"][i]
+        fee_bins = pets_df["FeeBins"][i]
+        if fee is None or fee_bins is None:
+            return False
+        if fee == 0:
+            return fee_bins == "0"
+        elif 1 <= fee < 100:
+            return fee_bins == "[   1, 100)"
+        elif 100 <= fee < 200:
+            return fee_bins == "[ 100, 200)"
+        elif 200 <= fee <= 3000:
+            return fee_bins == "[ 200,3000]"
+    return bad_indices(pets_df, ok)
+
+
 def vet_gender(pets_df: pd.DataFrame) -> t.List[int]:
     """
     Get a list of pets with invalid gender values.
