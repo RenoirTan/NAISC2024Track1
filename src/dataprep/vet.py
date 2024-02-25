@@ -194,3 +194,149 @@ def vet_photo(pets_df: pd.DataFrame) -> t.List[str]:
         else:
             return photo_amt_bins == ">=6"
     return bad_indices(pets_df, ok)
+
+
+def vet_quantity(pets_df: pd.DataFrame) -> t.List[str]:
+    def ok(i: str) -> bool:
+        quantity = pets_df["Quantity"][i]
+        quantity_bins = pets_df["QuantityBins"][i]
+        if any_none([quantity, quantity_bins]):
+            return False
+        if quantity <= 0:
+            return False
+        elif 1 <= quantity <= 5:
+            return str(quantity) == quantity_bins
+        else:
+            return quantity_bins == ">=6"
+    return bad_indices(pets_df, ok)
+
+
+def vet_adopted(pets_df: pd.DataFrame) -> t.List[str]:
+    def ok(i: str) -> bool:
+        adopted = pets_df["Adopted"][i]
+        adopted_speed = pets_df["AdoptionSpeed"][i]
+        adopted_name = pets_df["AdoptedName"][i]
+        if any_none([adopted, adopted_speed, adopted_name]):
+            return False
+        if adopted == 1: # not adopted
+            return 0 <= adopted_speed <= 3 and adopted_name == "Y"
+        elif adopted == 0:
+            return adopted_speed == 4 and adopted_name == "N"
+        else:
+            return False
+    return bad_indices(pets_df, ok)
+
+
+def named_classes_vetter(
+    names: t.List[str | None],
+    simple_col: str,
+    name_col: str
+) -> t.Callable[[pd.DataFrame], t.List[str]]:
+    """
+    Create a vetting function that makes sure that, for each row,
+    the value of the column named `simple_col` matches the value of the column
+    named `name_col`.
+    
+    The vetting function returns a list of indices of rows that have
+    discrepancies in them.
+    
+    `names` is a list of values that the column `name_col` can
+    take. The vetting function assumes that the values of `simple_col` are
+    integers and can be used to index `names`. If the first (index 0) item of
+    `names` is `None`, the vetting function will flag a row whose `simple_col`
+    column has a value of 0.
+    
+    Example
+    -------
+    
+    ```
+    HEALTH_NAMES = ["Not Specified", "Healthy", "Minor Injury", "Serious Injury"]
+    vet_health = named_classes_vetter(HEALTH_NAMES, "Health", "HealthName")
+    bad_ids = vet_health(pets_df)
+    ```
+    
+    In this example, vet_health is a function that finds all rows whose "Health"
+    columns do not match the "HealthName" column and returns their indices.
+    "Health" can take on values 0, 1, 2, 3, corresponding to "Not Specified",
+    "Healthy", "Minor Injury", "Serious Injury" respectively. If the row with
+    index "abcdef" has "Health" `1` but "HealthName" `Helathy` (typo
+    intentional), then "abcdef" will appear in the `bad_ids` list.
+    
+    ```
+    VACCINATED_NAMES = [None, "Yes", "No", "Not Sure"]
+    vet_vaccinated = named_classes_vetter(VACCINATED_NAMES, "Vaccinated", "VaccinatedName")
+    bad_ids = vet_vaccinated(pets_df)
+    ```
+    
+    You can set the first (index 0) item of `names` to `None`. If so,
+    `vet_vaccinated` will make sure that the column "Vaccinated" cannot have a
+    value of `0`.
+    
+    Parameters
+    ----------
+    named: list of str or None
+        Values that the column `name_col` can take. The order of the values in
+        `named` must be such that the value of the column `simple_col` can map
+        to `name_col` using list indexing.
+        
+    simple_col: str
+        Name of the column that takes on an integer value.
+    
+    name_col: str
+        Name of the column that takes on a string value.
+    
+    Returns
+    -------
+    Callable[pd.DataFrame] -> List[str]
+        A vetting function that finds the ids of mismatching rows and compiles
+        them into a list.
+    
+    Raises
+    ------
+    ValueError
+        If `names` is empty.
+    """
+    
+    if len(names) <= 0:
+        raise ValueError("names cannot be empty")
+    upper = len(names) - 1
+    lower = 1 if names[0] is None else 0
+    
+    def vet_named_classes(pets_df: pd.DataFrame) -> t.List[str]:
+        def ok(i: str) -> bool:
+            simple = pets_df[simple_col][i]
+            name = pets_df[name_col][i]
+            if any_none([simple, name]):
+                return False
+            if lower <= simple <= upper:
+                return names[simple] == name
+            else:
+                return False
+        return bad_indices(pets_df, ok)
+    
+    return vet_named_classes
+
+
+MATURITY_SIZE_NAMES = ["Not Specified", "Small", "Medium", "Large", "Extra Large"]
+vet_maturity_size = named_classes_vetter(MATURITY_SIZE_NAMES, "MaturitySize", "MaturitySizeName")
+
+
+# The pdf is wrong! 1 is not "Short" it's "Small"!
+FUR_LENGTH_NAMES = ["Not Specified", "Small", "Medium", "Long"]
+vet_fur_length = named_classes_vetter(FUR_LENGTH_NAMES, "FurLength", "FurLengthName")
+
+
+HEALTH_NAMES = ["Not Specified", "Healthy", "Minor Injury", "Serious Injury"]
+vet_health = named_classes_vetter(HEALTH_NAMES, "Health", "HealthName")
+
+
+VACCINATED_NAMES = [None, "Yes", "No", "Not Sure"]
+vet_vaccinated = named_classes_vetter(VACCINATED_NAMES, "Vaccinated", "VaccinatedName")
+
+
+DEWORMED_NAMES = [None, "Yes", "No", "Not Sure"]
+vet_dewormed = named_classes_vetter(DEWORMED_NAMES, "Dewormed", "DewormedName")
+
+
+STERILIZED_NAMES = [None, "Yes", "No", "Not Sure"]
+vet_sterilized = named_classes_vetter(STERILIZED_NAMES, "Sterilized", "SterilizedName")
