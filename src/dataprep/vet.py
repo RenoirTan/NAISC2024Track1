@@ -179,3 +179,18 @@ def vet_video(pets_df: pd.DataFrame) -> t.List[str]:
         else:
             return video_amt_bins == ">=2"
     return bad_indices(pets_df, ok)
+
+
+def vet_photo(pets_df: pd.DataFrame) -> t.List[str]:
+    def ok(i: str) -> bool:
+        photo_amt = pets_df["PhotoAmt"][i]
+        photo_amt_bins = pets_df["PhotoAmtBins"][i]
+        if any_none([photo_amt, photo_amt_bins]):
+            return False
+        if photo_amt < 0:
+            return False
+        elif 0 <= photo_amt <= 5:
+            return str(photo_amt) == photo_amt_bins
+        else:
+            return photo_amt_bins == ">=6"
+    return bad_indices(pets_df, ok)
