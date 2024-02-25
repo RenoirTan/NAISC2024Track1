@@ -9,6 +9,34 @@ import typing as t
 import pandas as pd
 
 
+def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[int], bool]) -> t.List[int]:
+    return list(filter(lambda i: not ok(i), pets_df.index))
+
+
+def vet_age(pets_df: pd.DataFrame) -> t.List[int]:
+    def ok(i: int) -> bool:
+        age = pets_df["Age"][i]
+        age_name = pets_df["AgeBins"][i]
+        if age is None or age_name is None:
+            return False
+        if 0 <= age < 2:
+            return age_name == "[  0,  2)"
+        elif age == 2:
+            return age_name == "2",
+        elif 3 <= age < 6:
+            return age_name == "[  3,  6)"
+        elif 6 <= age < 12:
+            return age_name == "[  6, 12)"
+        elif 12 <= age < 24:
+            return age_name == "[ 12, 24)"
+        elif 24 <= age < 60:
+            return age_name == "[ 24, 60)"
+        elif 60 <= age <= 255:
+            return age_name == "[ 60,255]"
+        return False
+    return bad_indices(pets_df, ok)
+
+
 def vet_gender(pets_df: pd.DataFrame) -> t.List[int]:
     """
     Get a list of pets with invalid gender values.
@@ -22,4 +50,4 @@ def vet_gender(pets_df: pd.DataFrame) -> t.List[int]:
             [None, "Male", "Female", "Mixed"][gender] == gender_name
         )
     
-    return list(filter(lambda i: not ok(i), pets_df.index))
+    return bad_indices(pets_df, ok)
