@@ -227,6 +227,40 @@ def vet_adopted(pets_df: pd.DataFrame) -> t.List[str]:
     return bad_indices(pets_df, ok)
 
 
+def vet_color(
+    pets_df: pd.DataFrame,
+    color_id_to_name: t.Dict[int, str],
+    color_name_to_id: t.Dict[str, int]
+) -> t.List[str]:
+    color_ids = set(color_id_to_name.keys())
+    def ok(i: str) -> bool:
+        color1 = pets_df["Color1"][i]
+        color2 = pets_df["Color2"][i]
+        color3 = pets_df["Color3"][i]
+        color_amt = pets_df["ColorAmt"][i]
+        color_name = pets_df["ColorName"][i]
+        if any_none([color1, color2, color3, color_amt, color_name]):
+            return False
+        if (
+            color1 not in color_ids or
+            (color2 != 0 and color2 not in color_ids) or
+            (color3 != 0 and color3 not in color_ids)
+        ):
+            return False
+        if color2 == 0 and color3 == 0:
+            actual_amt = 1
+        elif color2 != 0 and color3 == 0:
+            actual_amt = 2
+        elif color2 != 0 and color3 != 0:
+            actual_amt = 3
+        else:
+            return False
+        if actual_amt != color_amt:
+            return False
+        return True
+    return bad_indices(pets_df, ok)
+
+
 def named_classes_vetter(
     names: t.List[str | None],
     simple_col: str,
