@@ -23,6 +23,15 @@ def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[str], bool]) -> t.List[st
     return list(filter(lambda i: not ok(i), pets_df.index))
 
 
+AGE_BINS = [
+    "[  0,  2)",
+    "2",
+    "[  3,  6)",
+    "[  6, 12)",
+    "[ 12, 24)",
+    "[ 24, 60)",
+    "[ 60,255]"
+]
 def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         age = pets_df["Age"][i]
