@@ -65,6 +65,7 @@ def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
     return bad_indices(pets_df, ok)
 
 
+BREED_BINS = {307, 266, 265, 299, 264, 292}
 def vet_breed(
     pets_df: pd.DataFrame,
     breed_id_to_name: t.Dict[int, t.Tuple[str, int]],
@@ -111,7 +112,7 @@ def vet_breed(
         if "breed1" not in probs and breed1 != 307 and breed_id_to_name[breed1][1] != type:
             probs.append("breed type")
         # Make sure breed bins are correct
-        if breed1 in {307, 266, 265, 299, 264, 292}:
+        if breed1 in BREED_BINS:
             if str(breed1) != breed_bins:
                 probs.append("breed bins")
             if "breed1" not in probs and breed_id_to_name[breed1][0] != breed_bins_name:
