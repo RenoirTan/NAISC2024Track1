@@ -138,3 +138,27 @@ def vet_gender(pets_df: pd.DataFrame) -> t.List[str]:
         )
     
     return bad_indices(pets_df, ok)
+
+
+def vet_state(
+    pets_df: pd.DataFrame,
+    state_id_to_name: t.Dict[int, str],
+    state_name_to_id: t.Dict[str, int]
+) -> t.List[str]:
+    state_ids = set(state_id_to_name.keys())
+    SPECIAL_STATES = {41326, 41401, 41327, 41336, 41330, 41332}
+    def ok(i: str) -> bool:
+        state = pets_df["State"][i]
+        state_name = pets_df["StateName"][i]
+        state_bins = pets_df["StateBins"][i]
+        state_bins_name = pets_df["StateBinsName"][i]
+        if any_none([state, state_name, state_bins, state_bins_name]):
+            return False
+        if state not in state_ids or state_id_to_name[state] != state_name:
+            return False
+        if state in SPECIAL_STATES and (str(state) != state_bins or state_name != state_bins_name):
+            return False
+        elif state not in SPECIAL_STATES and (state_bins != "Others" or state_bins_name != "Others"):
+            return False
+        return True
+    return bad_indices(pets_df, ok)
