@@ -106,7 +106,12 @@ def vet_breed(
             (breed2 == 0 and breed_pure == "N")
         ):
         """
-        if (not (breed2 == 0 or breed1 == breed2)) and breed_pure == "Y":
+        if (
+            # If breed1 != breed2, breed_pure must be "N"
+            ((not (breed2 == 0 or breed1 == breed2)) and breed_pure == "Y") or
+            # If breed1 is 307 (Mixed Breed), breed_pure must "N"
+            (breed1 == 307 and breed_pure == "Y")
+        ):
             probs.append("breed pure")
         # Make sure type and breed matches
         if "breed1" not in probs and breed1 != 307 and breed_id_to_name[breed1][1] != type:
