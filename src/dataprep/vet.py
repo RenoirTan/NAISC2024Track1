@@ -206,6 +206,7 @@ def vet_video(pets_df: pd.DataFrame) -> t.List[str]:
     return bad_indices(pets_df, ok)
 
 
+PHOTO_BINS = ["0", "1", "2", "3", "4", "5", ">=6"]
 def vet_photo(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         photo_amt = pets_df["PhotoAmt"][i]
