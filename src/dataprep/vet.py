@@ -103,6 +103,8 @@ def vet_breed(
         # Make sure that type name matches type
         if "type" not in probs and [None, "Dog", "Cat"][type] != type_name:
             probs.append("type name")
+        if not (breed_pure == "Y" or breed_pure == "N"):
+            probs.append("pure invalid")
         # Check if breed is in list of breeds
         if breed1 not in breed_ids:
             probs.append("breed1")
