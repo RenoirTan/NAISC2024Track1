@@ -56,6 +56,7 @@ def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
     return bad_indices(pets_df, ok)
 
 
+FEE_BINS = ["0", "[   1, 100)", "[ 100, 200)", "[ 200,3000]"]
 def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         fee = pets_df["Fee"][i]
