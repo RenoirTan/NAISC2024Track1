@@ -219,6 +219,7 @@ def vet_photo(pets_df: pd.DataFrame) -> t.List[str]:
     return bad_indices(pets_df, ok)
 
 
+QUANTITY_BINS = ["1", "2", "3", "4", "5", ">=6"]
 def vet_quantity(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         quantity = pets_df["Quantity"][i]
