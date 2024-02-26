@@ -1,0 +1,12 @@
+from pathlib import Path
+
+ROOT_PATH = Path(__file__).parents[3].absolute()
+
+CODE_PATH = ROOT_PATH / "code" # current directory for code
+DATA_PATH = ROOT_PATH / "data" # directory for all the csv
+
+ORIG_PETS_PATH = DATA_PATH / "pets_prepared.csv" # the juicy stuff
+CLEAN_PETS_PATH = DATA_PATH / "pets_clean.csv" # cleaned csv
+BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
+COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"
+STATE_LABELS_PATH = DATA_PATH / "state_labels.csv"
