@@ -30,3 +30,8 @@ def calculate_proportions_within_groups(
     """
     data = df.groupby(group_col)[value_col]
     return data.value_counts(normalize=True).reset_index()
+
+
+def sorted_count(df: pd.DataFrame, column: str, *, ascending: bool = True) -> pd.DataFrame:
+    data = df.groupby(column)[column].value_counts().reset_index()
+    return data.sort_values(by="count", ascending=ascending)
