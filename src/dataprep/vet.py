@@ -188,6 +188,7 @@ def vet_state(
     return bad_indices(pets_df, ok)
 
 
+VIDEO_BINS = ["0", "1", ">=2"]
 def vet_video(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         video_amt = pets_df["VideoAmt"][i]
