@@ -278,6 +278,8 @@ def vet_color(
             actual_amt = 3
         else:
             return False
+        if (color1 == color2) or (color1 == color3) or (color2 == color3 != 0):
+            return False
         if actual_amt != color_amt:
             return False
         return True

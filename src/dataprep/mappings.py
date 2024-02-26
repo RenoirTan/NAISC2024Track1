@@ -47,3 +47,9 @@ def create_state_maps(
         state_id_to_name[state_id] = state_name
         state_name_to_id[state_name] = state_id
     return state_id_to_name, state_name_to_id
+
+
+def create_color_mapper(color_id_to_name: t.Dict[int, str]) -> t.Callable[[int], str]:
+    def mapper(color_id: int) -> str:
+        return color_id_to_name[color_id]
+    return mapper
