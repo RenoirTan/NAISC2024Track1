@@ -3,7 +3,7 @@ import pandas as pd
 
 EVIDENCE_COLS = [
     "Type",
-    "Age",
+    "AgeBins",
     "Breed1",
     "Gender",
     "Color1",
@@ -13,17 +13,39 @@ EVIDENCE_COLS = [
     "Dewormed",
     "Sterilized",
     "Health",
-    "Quantity",
-    "Fee",
+    "QuantityBins",
+    "FeeBins",
     "State",
-    "VideoAmt",
-    "PhotoAmt",
+    "VideoAmtBins",
+    "PhotoAmtBins",
     "BreedPure",
     "ColorAmt",
     "NameorNO"
 ]
 
 LABEL_COL = "Adopted"
+
+CATEGORICAL_COLS = [
+    "Type",
+    "AgeBins",
+    "Breed1",
+    "Gender",
+    "Color1",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "QuantityBins",
+    "FeeBins",
+    "State",
+    "VideoAmtBins",
+    "PhotoAmtBins",
+    "BreedPure",
+    "ColorAmt",
+    "NameorNO"
+]
 
 
 def extract(pets_df: pd.DataFrame):
