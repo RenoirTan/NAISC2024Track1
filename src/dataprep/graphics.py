@@ -1,3 +1,5 @@
+import typing as t
+
 import pandas as pd
 
 
@@ -35,3 +37,34 @@ def calculate_proportions_within_groups(
 def sorted_count(df: pd.DataFrame, column: str, *, ascending: bool = True) -> pd.DataFrame:
     data = df.groupby(column)[column].value_counts().reset_index()
     return data.sort_values(by="count", ascending=ascending)
+
+
+# https://datatofish.com/confusion-matrix-python/
+def confusion_matrix(df: pd.DataFrame, actual_col: str, predicted_col: str) -> pd.DataFrame:
+    return pd.crosstab(
+        df[actual_col],
+        df[predicted_col],
+        rownames=[actual_col],
+        colnames=[predicted_col]
+    )
+
+
+def sensitivity(tp: int, fn: int) -> float:
+    return tp / (tp + fn)
+
+
+def specificity(tn: int, fp: int) -> float:
+    return tn / (tn + fp)
+
+
+def confusion_matrix_stats(matrix: pd.DataFrame) -> t.Tuple[int, int, int, int]:
+    tn = matrix.loc[False, False]
+    tp = matrix.loc[True, True]
+    fp = matrix.loc[False, True]
+    fn = matrix.loc[True, False]
+    return tn, fp, fn, tp
+
+
+def confusion_matrix_insights(matrix: pd.DataFrame) -> t.Tuple[float, float]:
+    tn, fp, fn, tp = confusion_matrix_stats(matrix)
+    return sensitivity(tp, fn), specificity(tn, fp)
