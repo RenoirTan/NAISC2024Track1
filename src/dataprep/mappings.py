@@ -10,6 +10,15 @@ import pandas as pd
 
 from .exceptions import NotFoundAction
 
+from .labels import (
+    BREED_IDS,
+    BREED_NAME_TO_ID,
+    COLOR_IDS,
+    COLOR_NAME_TO_ID,
+    STATE_IDS,
+    STATE_NAME_TO_ID
+)
+
 
 def create_breed_maps(
     breed_labels_df: pd.DataFrame
@@ -60,6 +69,7 @@ def create_color_mapper(color_id_to_name: t.Dict[int, str]) -> t.Callable[[int],
 # t.Tuple[t.Callable[[int], str | None], t.Callable[[str], int | None
 def create_mapper(names: t.List[str | None]):
     mapped = {name: index for index, name in enumerate(names) if name is not None}
+    valid_ids = set(mapped.values())
     
     def id_to_name(id: int, *, nf_action: NotFoundAction = "error") -> str | None:
         if len(names) <= id or names[id] is None:
@@ -70,7 +80,16 @@ def create_mapper(names: t.List[str | None]):
         else:
             return names[id]
     
-    def name_to_id(name: str, *, nf_action: NotFoundAction = "error") -> int | None:
+    def name_to_id(name: str | int, *, nf_action: NotFoundAction = "error") -> int | None:
+        if type(name) == int:
+            id = name
+            if id in valid_ids:
+                return id
+            elif nf_action == "error":
+                raise ValueError(f"invalid id: {id}")
+            else:
+                return None
+        
         id = mapped.get(name, None)
         if id is None:
             if nf_action == "error":
@@ -81,6 +100,54 @@ def create_mapper(names: t.List[str | None]):
             return id
     
     return id_to_name, name_to_id
+
+
+def get_breed_id(name: str | int, *, nf_action: NotFoundAction = "error") -> int | None:
+    if type(name) == int:
+        id = name
+        if id in BREED_IDS:
+            return id
+        elif nf_action == "error":
+            raise ValueError(f"invalid breed id: {id}")
+        else:
+            return None
+    
+    id = BREED_NAME_TO_ID.get(name, None)
+    if id is None and nf_action == "error":
+        raise ValueError(f"invalid breed name: {name}")
+    return id
+
+
+def get_color_id(name: str | int, *, nf_action: NotFoundAction = "error") -> int | None:
+    if type(name) == int:
+        id = name
+        if id in COLOR_IDS:
+            return id
+        elif nf_action == "error":
+            raise ValueError(f"invalid color id: {id}")
+        else:
+            return None
+    
+    id = COLOR_NAME_TO_ID.get(name, None)
+    if id is None and nf_action == "error":
+        raise ValueError(f"invalid color name: {name}")
+    return id
+
+
+def get_state_id(name: str | int, *, nf_action: NotFoundAction = "error") -> int | None:
+    if type(name) == int:
+        id = name
+        if id in STATE_IDS:
+            return id
+        elif nf_action == "error":
+            raise ValueError(f"invalid state id: {id}")
+        else:
+            return None
+    
+    id = STATE_NAME_TO_ID.get(name, None)
+    if id is None and nf_action == "error":
+        raise ValueError(f"invalid state name: {name}")
+    return id
 
 
 get_type_name, get_type_id = create_mapper([None, "Dog", "Cat"])
