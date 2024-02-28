@@ -7,6 +7,7 @@ DATA_PATH = ROOT_PATH / "data" # directory for all the csv
 
 ORIG_PETS_PATH = DATA_PATH / "pets_prepared.csv" # the juicy stuff
 CLEAN_PETS_PATH = DATA_PATH / "pets_clean.csv" # cleaned csv
+CLEAN_FUR_PETS_PATH = DATA_PATH / "pets_clean_fur.csv" # cleaned csv with "correct" fur length
 PROCESSED_PETS_PATH = DATA_PATH / "pets_processed.csv" # processed csv
 AI_PETS_PATH = DATA_PATH / "pets_ai.csv"
 BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"

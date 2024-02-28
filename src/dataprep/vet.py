@@ -387,6 +387,67 @@ vet_dewormed = create_name_id_vetter(get_dewormed_name, "Dewormed", "DewormedNam
 
 vet_sterilized = create_name_id_vetter(get_sterilized_name, "Sterilized", "SterilizedName")
 
+SHORT_HAIR_BREEDS = {104, 243, 251, 266, 268, 283}
+MEDIUM_HAIR_BREEDS = {265}
+LONG_HAIR_BREEDS = {264, 282}
+
+def fur_category(breed: int) -> int:
+    if breed in SHORT_HAIR_BREEDS:
+        return 1
+    elif breed in MEDIUM_HAIR_BREEDS:
+        return 2
+    elif breed in LONG_HAIR_BREEDS:
+        return 3
+    else:
+        return 0
+
+def expected_breed_fur(breed1: int, breed2: int, *, strict: bool = False) -> t.Set[int] | int:
+    allowed = {0} # always allow not specified
+    c1 = fur_category(breed1)
+    c2 = fur_category(breed2)
+    if c1 != 0:
+        if strict:
+            return c1
+        allowed.add(c1)
+    if c2 != 0:
+        if strict:
+            return c2
+        allowed.add(c2)
+    if c1 != 0 and c2 != 0:
+        allowed.add((c1 + c2) // 2)
+    if c1 == c2 == 0: # no restrictions at all
+        allowed |= {1, 2, 3}
+    if strict:
+        return 0
+    else:
+        return allowed
+
+def vet_breed_fur(pets_df: pd.DataFrame) -> t.List[t.Tuple[int, t.List[str]]]:
+    def ok(i: str) -> bool:
+        
+        problems = []
+        
+        breed1 = pets_df["Breed1"][i]
+        breed2 = pets_df["Breed2"][i]
+        fur_length = pets_df["FurLength"][i]
+        if any_none([breed1, breed2, fur_length]):
+            problems.append("none")
+        category1 = fur_category(breed1)
+        category2 = fur_category(breed2)
+        if "none" not in problems and category1 != 0 and category2 != 0 and category1 != category2:
+            problems.append("category mismatch")
+        if fur_length not in expected_breed_fur(breed1, breed2, strict=False):
+            problems.append("fur length mismatch")
+        return problems
+    
+    bad = []
+    for i in pets_df.index:
+        problems = ok(i)
+        if len(problems) == 0:
+            continue
+        bad.append((i, problems))
+    return bad
+
 
 NO_NAME_REGEX = re.compile(r"no\s+name")
 NONE_REGEX = re.compile(r"^none")
