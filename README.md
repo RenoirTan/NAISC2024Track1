@@ -6,7 +6,9 @@ For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [t
 
 ### scikit-learn
 
-#### "Incorrect" fur length
+#### Binary "Adopted"
+
+##### "Incorrect" fur length
 
 | Model | Parameters | Sensitivity | Specificity | Score |
 | ----- | ---------- | ----------- | ----------- | ----- |
@@ -21,7 +23,7 @@ For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [t
 | rgcv | RidgeClassifierCV() | 0.9338919925512105 | 0.2802585193889542 | 0.7484161387129044 |
 | vc | VotingClassifier(estimators=[("lrcv", lrcv), ("svc", svc), ("rf", rf)], voting="soft", n_jobs=-1) | 0.9348230912476723 | 0.3072855464159812 | 0.7567522507502501 |
 
-#### "Correct" fur length
+##### "Correct" fur length
 
 | Model | Parameters | Sensitivity | Specificity | Score |
 | ----- | ---------- | ----------- | ----------- | ----- |
@@ -35,6 +37,24 @@ For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [t
 | rg | RidgeClassifier(random_state=7740) | 0.9299348230912476 | 0.2978848413631022 | 0.7505835278426142 |
 | rgcv | RidgeClassifierCV() | 0.9348230912476723 | 0.2808460634547591 | 0.7492497499166388 |
 | vc | VotingClassifier(estimators=[("lrcv", lrcv), ("svc", svc), ("rf", rf)], voting="soft", n_jobs=-1) | 0.9313314711359404 | 0.31139835487661577 | 0.7554184728242748 |
+
+#### Multi-category "AdoptionSpeed"
+
+| Model | Parameters | Score |
+| ----- | ---------- | ----- |
+| knn | KNeighborsClassifier(n_neighbors=1, n_jobs=-1) | 0.31060353451150385 |
+| dt | DecisionTreeClassifier(random_state=7740) | 0.32360786928976326 |
+| rf | RandomForestClassifier(n_estimators=100, random_state=7740, n_jobs=-1) | 0.38146048682894296 |
+| svc | SVC(random_state=7740, probability=True) | 0.39179726575525176 |
+| svcl | SVC(random_state=7740, probability=True, kernel="linear") | 0.37595865288429475 |
+| svcp | SVC(random_state=7740, probability=True, kernel="poly") | 0.3994664888296099 |
+| svcs | SVC(random_state=7740, probability=True, kernel="sigmoid") | 0.2969323107702568 |
+| lr | LogisticRegression(random_state=7740, n_jobs=-1, max_iter=1000) | 0.3901300433477826 |
+| lrcv | LogisticRegressionCV(random_state=7740, n_jobs=-1, max_iter=1000) | 0.3902967655885295 |
+| pcp | Perceptron(n_jobs=-1, random_state=7740) | 0.29159719906635545 |
+| rg | RidgeClassifier(random_state=7740) | 0.38779593197732576 |
+| rgcv | RidgeClassifierCV() | 0.3907969323107703 |
+| vc | VotingClassifier(estimators=[("knn", knn), ("rf", rf), ("lrcv", lrcv), ("svc", svc)], voting="soft", n_jobs=-1) | 0.33744581527175727 |
 
 ## References
 

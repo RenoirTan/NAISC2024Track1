@@ -18,3 +18,4 @@ STATE_LABELS_PATH = DATA_PATH / "state_labels.csv"
 
 SAVED_MODEL_PATH = CODE_PATH / "saved_model"
 SKMODEL_PATH = SAVED_MODEL_PATH / "skmodel.pkl"
+SKMODEL_SPEED_PATH = SAVED_MODEL_PATH / "skmodel_speed.pkl"
