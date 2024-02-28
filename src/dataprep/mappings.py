@@ -53,3 +53,85 @@ def create_color_mapper(color_id_to_name: t.Dict[int, str]) -> t.Callable[[int],
     def mapper(color_id: int) -> str:
         return color_id_to_name[color_id]
     return mapper
+
+
+def get_age_bin(age: int, *, oob_error: bool = True) -> str:
+    if age < 0:
+        if oob_error:
+            raise ValueError("age cannot be less than 0")
+        else:
+            return "[  0,  2)"
+    elif 0 <= age < 2:
+        return "[  0,  2)"
+    elif age == 2:
+        return "2"
+    elif 3 <= age < 6:
+        return "[  3,  6)"
+    elif 6 <= age < 12:
+        return "[  6, 12)"
+    elif 12 <= age < 24:
+        return "[ 12, 24)"
+    elif 24 <= age < 60:
+        return "[ 24, 60)"
+    elif 60 <= age <= 255:
+        return "[ 60,255]"
+    elif oob_error:
+        raise ValueError("age cannot be more than 255")
+    else:
+        return "[ 60,255]"
+
+
+def get_quantity_bin(quantity: int, *, oob_error: bool = True) -> str:
+    if quantity <= 0:
+        if oob_error:
+            raise ValueError("quantity cannot be less than 1")
+        else:
+            return "1"
+    elif 1 <= quantity <= 5:
+        return str(quantity)
+    else:
+        return ">=6"
+
+
+def get_fee_bin(fee: int, *, oob_error: bool = True) -> str:
+    if fee < 0:
+        if oob_error:
+            raise ValueError("fee cannot be less than 0")
+        else:
+            return "[  0,  2)"
+    elif fee == 0:
+        return "0"
+    elif 1 <= fee < 100:
+        return "[   1, 100)"
+    elif 100 <= fee < 200:
+        return "[ 100, 200)"
+    elif 200 <= fee <= 3000:
+        return "[ 200,3000]"
+    elif oob_error:
+        raise ValueError("fee cannot be more than 3000")
+    else:
+        return "[ 200,3000]"
+
+
+def get_video_amt_bin(amt: int, *, oob_error: bool = True) -> str:
+    if amt < 0:
+        if oob_error:
+            raise ValueError("amt cannot be less than 0")
+        else:
+            return "1"
+    elif 0 <= amt <= 1:
+        return str(amt)
+    else:
+        return ">=2"
+
+
+def get_photo_amt_bin(amt: int, *, oob_error: bool = True) -> str:
+    if amt < 0:
+        if oob_error:
+            raise ValueError("amt cannot be less than 0")
+        else:
+            return "1"
+    elif 0 <= amt <= 5:
+        return str(amt)
+    else:
+        return ">=6"
