@@ -12,3 +12,6 @@ AI_PETS_PATH = DATA_PATH / "pets_ai.csv"
 BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
 COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"
 STATE_LABELS_PATH = DATA_PATH / "state_labels.csv"
+
+SAVED_MODEL_PATH = CODE_PATH / "saved_model"
+SKMODEL_PATH = SAVED_MODEL_PATH / "skmodel.pkl"
