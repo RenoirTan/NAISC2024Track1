@@ -8,8 +8,7 @@ import typing as t
 
 import pandas as pd
 
-
-OobAction = t.Literal["closest", "error", "none"]
+from .exceptions import NotFoundAction
 
 
 def create_breed_maps(
@@ -58,97 +57,63 @@ def create_color_mapper(color_id_to_name: t.Dict[int, str]) -> t.Callable[[int],
     return mapper
 
 
-def get_age_bin(age: int, *, oob_action: OobAction = "error") -> str | None:
-    if age < 0:
-        if oob_action == "error":
-            raise ValueError("age cannot be less than 0")
-        elif oob_action == "none":
-            return None
+# t.Tuple[t.Callable[[int], str | None], t.Callable[[str], int | None
+def create_mapper(names: t.List[str | None]):
+    mapped = {name: index for index, name in enumerate(names) if name is not None}
+    
+    def id_to_name(id: int, *, nf_action: NotFoundAction = "error") -> str | None:
+        if len(names) <= id or names[id] is None:
+            if nf_action == "error":
+                raise ValueError(f"invalid id: {id}")
+            else:
+                return None
         else:
-            return "[  0,  2)"
-    elif 0 <= age < 2:
-        return "[  0,  2)"
-    elif age == 2:
-        return "2"
-    elif 3 <= age < 6:
-        return "[  3,  6)"
-    elif 6 <= age < 12:
-        return "[  6, 12)"
-    elif 12 <= age < 24:
-        return "[ 12, 24)"
-    elif 24 <= age < 60:
-        return "[ 24, 60)"
-    elif 60 <= age <= 255:
-        return "[ 60,255]"
-    elif oob_action == "error":
-        raise ValueError("age cannot be more than 255")
-    elif oob_action == "none":
+            return names[id]
+    
+    def name_to_id(name: str, *, nf_action: NotFoundAction = "error") -> int | None:
+        id = mapped.get(name, None)
+        if id is None:
+            if nf_action == "error":
+                raise ValueError(f"invalid name: {name}")
+            else:
+                return None
+        else:
+            return id
+    
+    return id_to_name, name_to_id
+
+
+get_type_name, get_type_id = create_mapper([None, "Dog", "Cat"])
+
+get_gender_name, get_gender_id = create_mapper([None, "Male", "Female", "Mixed"])
+
+get_adopted_name, get_adopted_id = create_mapper(["N", "Y"])
+
+def get_adopted_from_speed(speed: int, *, nf_action: NotFoundAction = "error") -> int | None:
+    if 0 <= speed <= 3:
+        return 1
+    elif speed == 4:
+        return 0
+    elif nf_action == "error":
+        raise ValueError(f"invalid speed: {speed}")
+    else:
         return None
-    else:
-        return "[ 60,255]"
 
+MATURITY_SIZE_NAMES = ["Not Specified", "Small", "Medium", "Large", "Extra Large"]
+get_maturity_size_name, get_maturity_size_id = create_mapper(MATURITY_SIZE_NAMES)
 
-def get_quantity_bin(quantity: int, *, oob_action: OobAction = "error") -> str | None:
-    if quantity <= 0:
-        if oob_action == "error":
-            raise ValueError("quantity cannot be less than 1")
-        elif oob_action == "none":
-            return None
-        else:
-            return "1"
-    elif 1 <= quantity <= 5:
-        return str(quantity)
-    else:
-        return ">=6"
+# The pdf is wrong! 1 is not "Short" it's "Small"!
+FUR_LENGTH_NAMES = ["Not Specified", "Small", "Medium", "Long"]
+get_fur_length_name, get_fur_length_id = create_mapper(FUR_LENGTH_NAMES)
 
+HEALTH_NAMES = ["Not Specified", "Healthy", "Minor Injury", "Serious Injury"]
+get_health_name, get_health_id = create_mapper(HEALTH_NAMES)
 
-def get_fee_bin(fee: int, *, oob_action: OobAction = True) -> str:
-    if fee < 0:
-        if oob_action == "error":
-            raise ValueError("fee cannot be less than 0")
-        elif oob_action == "none":
-            return None
-        else:
-            return "[  0,  2)"
-    elif fee == 0:
-        return "0"
-    elif 1 <= fee < 100:
-        return "[   1, 100)"
-    elif 100 <= fee < 200:
-        return "[ 100, 200)"
-    elif 200 <= fee <= 3000:
-        return "[ 200,3000]"
-    elif oob_action == "error":
-        raise ValueError("fee cannot be more than 3000")
-    elif oob_action == "none":
-        return None
-    else:
-        return "[ 200,3000]"
+VACCINATED_NAMES = [None, "Yes", "No", "Not Sure"]
+get_vaccinated_name, get_vaccinated_id = create_mapper(VACCINATED_NAMES)
 
+DEWORMED_NAMES = [None, "Yes", "No", "Not Sure"]
+get_dewormed_name, get_dewormed_id = create_mapper(DEWORMED_NAMES)
 
-def get_video_amt_bin(amt: int, *, oob_action: OobAction = True) -> str:
-    if amt < 0:
-        if oob_action == "error":
-            raise ValueError("amt cannot be less than 0")
-        elif oob_action == "none":
-            return None
-        else:
-            return "1"
-    elif 0 <= amt <= 1:
-        return str(amt)
-    else:
-        return ">=2"
-
-
-def get_photo_amt_bin(amt: int, *, oob_action: OobAction = True) -> str:
-    if amt < 0:
-        if oob_action == "error":
-            raise ValueError("amt cannot be less than 0")
-        elif oob_action == "none":
-            return None
-        else:
-            return "1"
-    elif 0 <= amt <= 5:
-        return str(amt)
-    else:
-        return ">=6"
+STERILIZED_NAMES = [None, "Yes", "No", "Not Sure"]
+get_sterilized_name, get_sterilized_id = create_mapper(STERILIZED_NAMES)

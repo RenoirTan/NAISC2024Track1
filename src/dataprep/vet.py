@@ -10,6 +10,35 @@ import typing as t
 
 import pandas as pd
 
+from .bins import (
+    get_age_bin,
+    get_fee_bin,
+    get_video_amt_bin,
+    get_photo_amt_bin,
+    get_quantity_bin,
+)
+from .labels import (
+    BREED_ID_TO_NAME,
+    breed_id_to_type,
+    BREED_IDS,
+    STATE_ID_TO_NAME,
+    STATE_IDS,
+    COLOR_ID_TO_NAME,
+    COLOR_IDS,
+)
+from .mappings import (
+    get_type_id,
+    get_gender_name,
+    get_adopted_id,
+    get_adopted_from_speed,
+    get_maturity_size_name,
+    get_fur_length_name,
+    get_health_name,
+    get_vaccinated_name,
+    get_dewormed_name,
+    get_sterilized_name
+)
+
 
 def is_none(value: t.Any) -> bool:
     return value is None or (type(value) == float and math.isnan(value))
@@ -23,66 +52,30 @@ def bad_indices(pets_df: pd.DataFrame, ok: t.Callable[[str], bool]) -> t.List[st
     return list(filter(lambda i: not ok(i), pets_df.index))
 
 
-AGE_BINS = [
-    "[  0,  2)",
-    "2",
-    "[  3,  6)",
-    "[  6, 12)",
-    "[ 12, 24)",
-    "[ 24, 60)",
-    "[ 60,255]"
-]
 def vet_age(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         age = pets_df["Age"][i]
-        age_name = pets_df["AgeBins"][i]
-        if any_none([age, age_name]):
+        age_bins = pets_df["AgeBins"][i]
+        if any_none([age, age_bins]):
             return False
-        if 0 <= age < 2:
-            return age_name == "[  0,  2)"
-        elif age == 2:
-            return age_name == "2",
-        elif 3 <= age < 6:
-            return age_name == "[  3,  6)"
-        elif 6 <= age < 12:
-            return age_name == "[  6, 12)"
-        elif 12 <= age < 24:
-            return age_name == "[ 12, 24)"
-        elif 24 <= age < 60:
-            return age_name == "[ 24, 60)"
-        elif 60 <= age <= 255:
-            return age_name == "[ 60,255]"
-        return False
+        return age_bins == get_age_bin(age, oob_action="none")
     return bad_indices(pets_df, ok)
 
 
-FEE_BINS = ["0", "[   1, 100)", "[ 100, 200)", "[ 200,3000]"]
 def vet_fee(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         fee = pets_df["Fee"][i]
         fee_bins = pets_df["FeeBins"][i]
         if any_none([fee, fee_bins]):
             return False
-        if fee == 0:
-            return fee_bins == "0"
-        elif 1 <= fee < 100:
-            return fee_bins == "[   1, 100)"
-        elif 100 <= fee < 200:
-            return fee_bins == "[ 100, 200)"
-        elif 200 <= fee <= 3000:
-            return fee_bins == "[ 200,3000]"
-        return False
+        return fee_bins == get_fee_bin(fee, oob_action="none")
     return bad_indices(pets_df, ok)
 
 
-BREED_BINS = {307, 266, 265, 299, 264, 292}
+SPECIAL_BREEDS = {307, 266, 265, 299, 264, 292}
 def vet_breed(
     pets_df: pd.DataFrame,
-    breed_id_to_name: t.Dict[int, t.Tuple[str, int]],
-    breed_name_to_id: t.Dict[str, t.Tuple[int, int]]
 ) -> t.List[t.Tuple[str, t.List[str]]]:
-    breed_ids = set(breed_id_to_name.keys())
-    breed_names = set(breed_name_to_id.keys())
     def problems(i: str) -> t.List[str]:
         pet_id = i
         breed1 = pets_df["Breed1"][i]
@@ -102,12 +95,12 @@ def vet_breed(
         if not (type == 1 or type == 2):
             probs.append("type")
         # Make sure that type name matches type
-        if "type" not in probs and [None, "Dog", "Cat"][type] != type_name:
+        if "type" not in probs and type != get_type_id(type_name, nf_action="none"):
             probs.append("type name")
         if not (breed_pure == "Y" or breed_pure == "N"):
             probs.append("pure invalid")
         # Check if breed is in list of breeds
-        if breed1 not in breed_ids:
+        if breed1 not in BREED_IDS:
             probs.append("breed1")
         # Check if breed purity matches breed ids
         """
@@ -126,18 +119,22 @@ def vet_breed(
         ):
             probs.append("breed pure")
         # Make sure type and breed matches
-        if "breed1" not in probs and breed1 != 307 and breed_id_to_name[breed1][1] != type:
+        if (
+            "breed1" not in probs and
+            breed1 != 307 and
+            breed_id_to_type(breed1, nf_action="none") != type
+        ):
             probs.append("breed type")
         # Make sure breed bins are correct
-        if breed1 in BREED_BINS:
+        if breed1 in SPECIAL_BREEDS:
             if str(breed1) != breed_bins:
                 probs.append("breed bins")
-            if "breed1" not in probs and breed_id_to_name[breed1][0] != breed_bins_name:
+            if "breed1" not in probs and BREED_ID_TO_NAME[breed1] != breed_bins_name:
                 probs.append("breed bins name")
         elif breed_bins != "Others" or breed_bins_name != "Others":
             probs.append("breed others")
         # Make sure breed name matches
-        if "breed1" not in probs and breed_id_to_name[breed1][0] != breed_name:
+        if "breed1" not in probs and BREED_ID_TO_NAME[breed1] != breed_name:
             probs.append("breed name")
         return probs
     bad = []
@@ -158,19 +155,14 @@ def vet_gender(pets_df: pd.DataFrame) -> t.List[str]:
         gender_name = pets_df["GenderName"][i]
         return (
             1 <= gender <= 3 and
-            [None, "Male", "Female", "Mixed"][gender] == gender_name
+            get_gender_name(gender, nf_action="none") == gender_name
         )
     
     return bad_indices(pets_df, ok)
 
 
-def vet_state(
-    pets_df: pd.DataFrame,
-    state_id_to_name: t.Dict[int, str],
-    state_name_to_id: t.Dict[str, int]
-) -> t.List[str]:
-    state_ids = set(state_id_to_name.keys())
-    SPECIAL_STATES = {41326, 41401, 41327, 41336, 41330, 41332}
+SPECIAL_STATES = {41326, 41401, 41327, 41336, 41330, 41332}
+def vet_state(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         state = pets_df["State"][i]
         state_name = pets_df["StateName"][i]
@@ -178,7 +170,7 @@ def vet_state(
         state_bins_name = pets_df["StateBinsName"][i]
         if any_none([state, state_name, state_bins, state_bins_name]):
             return False
-        if state not in state_ids or state_id_to_name[state] != state_name:
+        if state not in STATE_IDS or STATE_ID_TO_NAME[state] != state_name:
             return False
         if state in SPECIAL_STATES and (str(state) != state_bins or state_name != state_bins_name):
             return False
@@ -188,53 +180,33 @@ def vet_state(
     return bad_indices(pets_df, ok)
 
 
-VIDEO_BINS = ["0", "1", ">=2"]
 def vet_video(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         video_amt = pets_df["VideoAmt"][i]
         video_amt_bins = pets_df["VideoAmtBins"][i]
         if any_none([video_amt, video_amt_bins]):
             return False
-        if video_amt < 0:
-            return False
-        elif video_amt == 0:
-            return video_amt_bins == "0"
-        elif video_amt == 1:
-            return video_amt_bins == "1"
-        else:
-            return video_amt_bins == ">=2"
+        return get_video_amt_bin(video_amt, oob_action="none") == video_amt_bins
     return bad_indices(pets_df, ok)
 
 
-PHOTO_BINS = ["0", "1", "2", "3", "4", "5", ">=6"]
 def vet_photo(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         photo_amt = pets_df["PhotoAmt"][i]
         photo_amt_bins = pets_df["PhotoAmtBins"][i]
         if any_none([photo_amt, photo_amt_bins]):
             return False
-        if photo_amt < 0:
-            return False
-        elif 0 <= photo_amt <= 5:
-            return str(photo_amt) == photo_amt_bins
-        else:
-            return photo_amt_bins == ">=6"
+        return get_photo_amt_bin(photo_amt, oob_action="none") == photo_amt_bins
     return bad_indices(pets_df, ok)
 
 
-QUANTITY_BINS = ["1", "2", "3", "4", "5", ">=6"]
 def vet_quantity(pets_df: pd.DataFrame) -> t.List[str]:
     def ok(i: str) -> bool:
         quantity = pets_df["Quantity"][i]
         quantity_bins = pets_df["QuantityBins"][i]
         if any_none([quantity, quantity_bins]):
             return False
-        if quantity <= 0:
-            return False
-        elif 1 <= quantity <= 5:
-            return str(quantity) == quantity_bins
-        else:
-            return quantity_bins == ">=6"
+        return get_quantity_bin(quantity, oob_action="none") == quantity_bins
     return bad_indices(pets_df, ok)
 
 
@@ -245,21 +217,17 @@ def vet_adopted(pets_df: pd.DataFrame) -> t.List[str]:
         adopted_name = pets_df["AdoptedName"][i]
         if any_none([adopted, adopted_speed, adopted_name]):
             return False
-        if adopted == 1: # not adopted
-            return 0 <= adopted_speed <= 3 and adopted_name == "Y"
-        elif adopted == 0:
-            return adopted_speed == 4 and adopted_name == "N"
-        else:
-            return False
+        return (
+            get_adopted_id(adopted_name, nf_action="none") ==
+            get_adopted_from_speed(adopted_speed, nf_action="none")
+            != None
+        )
     return bad_indices(pets_df, ok)
 
 
 def vet_color(
-    pets_df: pd.DataFrame,
-    color_id_to_name: t.Dict[int, str],
-    color_name_to_id: t.Dict[str, int]
+    pets_df: pd.DataFrame
 ) -> t.List[str]:
-    color_ids = set(color_id_to_name.keys())
     def ok(i: str) -> bool:
         color1 = pets_df["Color1"][i]
         color2 = pets_df["Color2"][i]
@@ -269,10 +237,12 @@ def vet_color(
         if any_none([color1, color2, color3, color_amt, color_name]):
             return False
         if (
-            color1 not in color_ids or
-            (color2 != 0 and color2 not in color_ids) or
-            (color3 != 0 and color3 not in color_ids)
+            color1 not in COLOR_IDS or
+            (color2 != 0 and color2 not in COLOR_IDS) or
+            (color3 != 0 and color3 not in COLOR_IDS)
         ):
+            return False
+        if COLOR_ID_TO_NAME[color1] != color_name:
             return False
         if color2 == 0 and color3 == 0:
             actual_amt = 1
@@ -380,29 +350,42 @@ def named_classes_vetter(
     return vet_named_classes
 
 
-MATURITY_SIZE_NAMES = ["Not Specified", "Small", "Medium", "Large", "Extra Large"]
-vet_maturity_size = named_classes_vetter(MATURITY_SIZE_NAMES, "MaturitySize", "MaturitySizeName")
+def create_name_id_vetter(
+    id_to_name: t.Callable[[int], str],
+    simple_col: str,
+    name_col: str
+) -> t.Callable[[pd.DataFrame], t.List[str]]:
+    
+    def vetter(pets_df: pd.DataFrame) -> t.List[str]:
+        def ok(i: str) -> bool:
+            simple = pets_df[simple_col][i]
+            name = pets_df[name_col][i]
+            if any_none([simple, name]):
+                return False
+            try:
+                return id_to_name(simple) == name
+            except:
+                return False
+        return bad_indices(pets_df, ok)
+    
+    return vetter
 
 
-# The pdf is wrong! 1 is not "Short" it's "Small"!
-FUR_LENGTH_NAMES = ["Not Specified", "Small", "Medium", "Long"]
-vet_fur_length = named_classes_vetter(FUR_LENGTH_NAMES, "FurLength", "FurLengthName")
+vet_maturity_size = create_name_id_vetter(
+    get_maturity_size_name,
+    "MaturitySize",
+    "MaturitySizeName"
+)
 
+vet_fur_length = create_name_id_vetter(get_fur_length_name, "FurLength", "FurLengthName")
 
-HEALTH_NAMES = ["Not Specified", "Healthy", "Minor Injury", "Serious Injury"]
-vet_health = named_classes_vetter(HEALTH_NAMES, "Health", "HealthName")
+vet_health = create_name_id_vetter(get_health_name, "Health", "HealthName")
 
+vet_vaccinated = create_name_id_vetter(get_vaccinated_name, "Vaccinated", "VaccinatedName")
 
-VACCINATED_NAMES = [None, "Yes", "No", "Not Sure"]
-vet_vaccinated = named_classes_vetter(VACCINATED_NAMES, "Vaccinated", "VaccinatedName")
+vet_dewormed = create_name_id_vetter(get_dewormed_name, "Dewormed", "DewormedName")
 
-
-DEWORMED_NAMES = [None, "Yes", "No", "Not Sure"]
-vet_dewormed = named_classes_vetter(DEWORMED_NAMES, "Dewormed", "DewormedName")
-
-
-STERILIZED_NAMES = [None, "Yes", "No", "Not Sure"]
-vet_sterilized = named_classes_vetter(STERILIZED_NAMES, "Sterilized", "SterilizedName")
+vet_sterilized = create_name_id_vetter(get_sterilized_name, "Sterilized", "SterilizedName")
 
 
 NO_NAME_REGEX = re.compile(r"no\s+name")

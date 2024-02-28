@@ -3,6 +3,9 @@ These dictionaries were generated from src.dataprep.mappings, so pardon the styl
 """
 
 
+from .exceptions import NotFoundAction
+
+
 BREED_ID_TO_NAME = {1: 'Affenpinscher',
  2: 'Afghan Hound',
  3: 'Airedale Terrier',
@@ -313,11 +316,20 @@ BREED_ID_TO_NAME = {1: 'Affenpinscher',
 
 BREED_NAME_TO_ID = {v: k for k, v in BREED_ID_TO_NAME.items()}
 
-def breed_id_to_type(id: int) -> int:
-    if 1 <= id <= 240 or id == 307:
+BREED_IDS = set(BREED_ID_TO_NAME.keys())
+BREED_NAMES = set(BREED_NAME_TO_ID.keys())
+
+def breed_id_to_type(id: int, *, nf_action: NotFoundAction = "error") -> int | None:
+    if 1 <= id <= 240:
         return 1 # Dog
     elif 241 <= id <= 306:
         return 2 # Cat
+    elif id == 307:
+        return 0 # Mixed Breed cat or dog
+    elif nf_action == "error":
+        raise ValueError(f"invalid breed id: {id}")
+    else:
+        return None
 
 
 COLOR_ID_TO_NAME = {1: 'Black',
@@ -329,6 +341,9 @@ COLOR_ID_TO_NAME = {1: 'Black',
  7: 'White'}
 
 COLOR_NAME_TO_ID = {v: k for k, v in COLOR_ID_TO_NAME.items()}
+
+COLOR_IDS = set(COLOR_ID_TO_NAME.keys())
+COLOR_NAMES = set(COLOR_NAME_TO_ID.keys())
 
 
 STATE_ID_TO_NAME = {41336: 'Johor',
@@ -348,3 +363,6 @@ STATE_ID_TO_NAME = {41336: 'Johor',
  41361: 'Terengganu'}
 
 STATE_NAME_TO_ID = {v: k for k, v in STATE_ID_TO_NAME.items()}
+
+STATE_IDS = set(STATE_ID_TO_NAME.keys())
+STATE_NAMES = set(STATE_NAME_TO_ID.keys())
