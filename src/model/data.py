@@ -45,6 +45,31 @@ EVIDENCE_COLS_2 = {
     # "NameorNO"
 }
 
+EVIDENCE_COLS_3 = {
+    "Type",
+    "AgeBins",
+    "Breed1",
+    "Gender",
+    "Color1",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "QuantityBins",
+    "FeeBins",
+    "State",
+    "VideoAmtBins",
+    "PhotoAmtBins",
+    "BreedPure",
+    "ColorAmt",
+    "NameorNO",
+    "DescriptionLength",
+    "DescriptionSentimentNorm",
+    "DescriptionLanguage"
+}
+
 LABEL_COL = "Adopted"
 
 CATEGORICAL_COLS = {
@@ -82,6 +107,7 @@ CATEGORICAL_COLS = {
     "NameorNO",
     "Adopted",
     "AdoptedName",
+    "DescriptionLanguage",
 }
 
 NUMERICAL_COLS = {
@@ -92,7 +118,10 @@ NUMERICAL_COLS = {
     "VideoAmt",
     "PhotoAmt",
     "ColorAmt",
-    "AdoptionSpeed"
+    "AdoptionSpeed",
+    "DescriptionLength",
+    "DescriptionSentiment",
+    "DescriptionSentimentNorm",
 }
 
 PROCESSED_CATEGORICAL_COLS = {
@@ -123,6 +152,7 @@ PROCESSED_CATEGORICAL_COLS = {
     "NameorNO",
     "Adopted",
     "AdoptedName",
+    "DescriptionLanguage",
 }
 
 PROCESSED_NUMERICAL_COLS = {
@@ -139,7 +169,10 @@ PROCESSED_NUMERICAL_COLS = {
     "VideoAmt",
     "PhotoAmt",
     "ColorAmt",
-    "AdoptionSpeed"
+    "AdoptionSpeed",
+    "DescriptionLength",
+    "DescriptionSentiment",
+    "DescriptionSentimentNorm",
 }
 
 
