@@ -23,6 +23,28 @@ EVIDENCE_COLS = {
     "NameorNO"
 }
 
+EVIDENCE_COLS_2 = {
+    "Type",
+    "AgeBins",
+    "BreedBins",
+    # "Gender",
+    "Color1",
+    "MaturitySize",
+    "FurLength",
+    # "Vaccinated",
+    # "Dewormed",
+    # "Sterilized",
+    "Health",
+    "QuantityBins",
+    "FeeBins",
+    "StateBins",
+    "VideoAmtBins",
+    "PhotoAmtBins",
+    # "BreedPure",
+    # "ColorAmt",
+    "NameorNO"
+}
+
 LABEL_COL = "Adopted"
 
 CATEGORICAL_COLS = {
