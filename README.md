@@ -56,6 +56,36 @@ For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [t
 | rgcv | RidgeClassifierCV() | 0.3907969323107703 |
 | vc | VotingClassifier(estimators=[("knn", knn), ("rf", rf), ("lrcv", lrcv), ("svc", svc)], voting="soft", n_jobs=-1) | 0.33744581527175727 |
 
+### tensorflow
+
+The keras model I am using currently looks like this:
+
+```python
+tf.keras.models.Sequential([
+    Dense(64, activation="relu"),
+    Dense(64, activation="relu"),
+    Dense(64, activation="relu"),
+    Dropout(0.5),
+    Dense(n_categories, activation="softmax"),
+])
+```
+
+`n_categories` is the number of output categories. This variable can be toggled between `2` and `5` depending on whether you want to output binary data (for "Y" and "N" for the column "Adopted") or to output 5 categories of data (for 0, 1, 2, 3, 4 for "AdoptionSpeed"). In the `src.model.tf.create_model(type)` function used to create the model, the parameter `type` can be used to toggle between the 2 values of `n_categories`. If `type` is `"binary"`, `n_categories` will be `2` and if `type` is `"speed"`, `n_categories` will be `5`.
+
+#### Binary "Adopted"
+
+| Model | Loss | Accuracy |
+| ----- | ---- | -------- |
+| bec1 | 0.5688 | 0.7302 |
+| bec2 | 0.5488 | 0.7312 |
+
+#### Multi-category "AdoptionSpeed"
+
+| Model | Loss | Accuracy |
+| ----- | ---- | -------- |
+| mec1 | 1.3968 | 0.3770 |
+| mec2 | 1.4071 | 0.3636 |
+
 ## References
 
 [How to Improve Machine Learning Code Quality with Scikit-learn Pipeline and ColumnTransformer](https://www.freecodecamp.org/news/machine-learning-pipeline/)
