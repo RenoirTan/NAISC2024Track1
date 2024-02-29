@@ -6,9 +6,7 @@ import tensorflow as tf
 from tensorflow.keras.layers import Dense, Dropout
 
 from src.dataprep.meta import SKPREPROCESS_PATH, TFMODEL_PATH, TFMODEL_SPEED_PATH
-
-
-ModelType = t.Literal["binary", "speed"]
+from .switches import ModelType
 
 
 def create_model(type: ModelType = "binary"):
