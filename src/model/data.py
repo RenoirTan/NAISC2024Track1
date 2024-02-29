@@ -95,8 +95,55 @@ NUMERICAL_COLS = {
     "AdoptionSpeed"
 }
 
+PROCESSED_CATEGORICAL_COLS = {
+    "Type",
+    "TypeName",
+    "AgeBins",
+    "Breed1",
+    "Breed2",
+    "Color1",
+    "ColorName",
+    "Color2",
+    "Color3",
+    "MaturitySizeName",
+    "FurLengthName",
+    "VaccinatedName",
+    "DewormedName",
+    "SterilizedName",
+    "HealthName",
+    "QuantityBins",
+    "FeeBins",
+    "State",
+    "StateName",
+    "StateBins",
+    "StateBinsName",
+    "VideoAmtBins",
+    "PhotoAmtBins",
+    "BreedPure"
+    "NameorNO",
+    "Adopted",
+    "AdoptedName",
+}
+
+PROCESSED_NUMERICAL_COLS = {
+    "Age",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "VideoAmt",
+    "PhotoAmt",
+    "ColorAmt",
+    "AdoptionSpeed"
+}
+
 
 def extract(pets_df: pd.DataFrame):
     labels = pets_df[LABEL_COL].values.tolist()
-    evidence = [pets_df.loc[i, EVIDENCE_COLS] for i in pets_df.index]
+    evidence = [pets_df.loc[i, list(EVIDENCE_COLS)] for i in pets_df.index]
     return evidence, labels
