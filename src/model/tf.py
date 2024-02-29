@@ -6,7 +6,7 @@ import pandas as pd
 import tensorflow as tf
 from tensorflow.keras.layers import Dense, Dropout
 
-from src.dataprep.meta import SKPREPROCESS_PATH, TFMODEL_PATH, TFMODEL_SPEED_PATH
+from src.dataprep.meta import SKPREPROCESS_PATH, SKPREPROCESS_SPEED_PATH, TFMODEL_PATH, TFMODEL_SPEED_PATH
 from .switches import ModelType
 
 
@@ -33,6 +33,11 @@ def compile_model(model):
 
 def load_preprocessor():
     with SKPREPROCESS_PATH.open("rb") as f:
+        return pickle.load(f)
+
+
+def load_speed_preprocessor():
+    with SKPREPROCESS_SPEED_PATH.open("rb") as f:
         return pickle.load(f)
 
 

@@ -9,6 +9,8 @@ from src.dataprep.bins import (
     FEE_BINS,
     VIDEO_BINS,
     PHOTO_BINS,
+    get_breed_bin,
+    get_state_bin,
     get_age_bin,
     get_quantity_bin,
     get_fee_bin,
@@ -66,8 +68,14 @@ class Pet:
     def breed1_id(self) -> int | None:
         return get_breed_id(self.breed1)
     
+    def breed1_bin(self) -> str | None:
+        return get_breed_bin(self.breed1_id())
+    
     def breed2_id(self) -> int | None:
         return get_breed_id(self.breed2)
+    
+    def breed2_bin(self) -> str | None:
+        return get_breed_bin(self.breed2_id())
     
     def gender_id(self) -> int | None:
         return get_gender_id(self.gender)
@@ -107,6 +115,9 @@ class Pet:
     
     def state_id(self) -> int | None:
         return get_state_id(self.state)
+    
+    def state_bin(self) -> str | None:
+        return get_state_bin(self.state_id())
     
     def video_amt_bin(self) -> str | None:
         return get_video_amt_bin(self.video_amt)
@@ -153,13 +164,16 @@ class Pet:
             name_or_no=pets_df.loc[i, "NameorNO"]
         )
     
+    """
     @classmethod
     def pets_df_to_array(cls, pets_df: pd.DataFrame):
         return list(cls.from_pets_df(pets_df, i).to_list() for i in pets_df.index)
+    """
 
     def to_df(self) -> pd.DataFrame:
         return pd.DataFrame({
             "Type": [self.type],
+            "Age": [self.age],
             "AgeBins": [self.age_bin()],
             "Breed1": [self.breed1_id()],
             "Gender": [self.gender_id()],
@@ -172,6 +186,8 @@ class Pet:
             "Health": [self.health_id()],
             "QuantityBins": [self.quantity_bin()],
             "FeeBins": [self.fee_bin()],
+            "BreedBins": [self.breed1_bin()],
+            "StateBins": [self.state_bin()],
             "State": [self.state_id()],
             "VideoAmtBins": [self.video_amt_bin()],
             "PhotoAmtBins": [self.photo_amt_bin()],
@@ -180,6 +196,7 @@ class Pet:
             "NameorNO": [self.name_or_no_id()],
         })
     
+    """
     def to_list(self) -> np.ndarray:
         pet = [
             self.type_id(),
@@ -203,3 +220,4 @@ class Pet:
             int(self.name_or_no_id() == "Y")
         ]
         return np.array(pet)
+    """

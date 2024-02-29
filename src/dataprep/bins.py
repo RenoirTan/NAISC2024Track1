@@ -1,7 +1,33 @@
 import typing as t
 
+from .labels import BREED_IDS, STATE_IDS
 from .exceptions import OobAction, NotFoundAction
 
+SPECIAL_BREEDS = {307, 266, 265, 299, 264, 292}
+
+def get_breed_bin(breed: int, *, nf_action: NotFoundAction = "error") -> str | None:
+    if breed not in BREED_IDS:
+        if nf_action == "error":
+            raise ValueError(f"invalid breed id: {breed}")
+        else:
+            return None
+    if breed in SPECIAL_BREEDS:
+        return str(breed)
+    else:
+        return "Others"
+
+SPECIAL_STATES = {41326, 41401, 41327, 41336, 41330, 41332}
+
+def get_state_bin(state: int, *, nf_action: NotFoundAction = "error") -> str | None:
+    if state not in STATE_IDS:
+        if nf_action == "error":
+            raise ValueError(f"invalid state id: {state}")
+        else:
+            return None
+    if state in SPECIAL_STATES:
+        return str(state)
+    else:
+        return "Others"
 
 AGE_BINS = [
     "[  0,  2)",
