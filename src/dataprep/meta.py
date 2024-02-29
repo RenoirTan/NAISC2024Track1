@@ -13,6 +13,8 @@ PROCESSED_FUR_PETS_PATH = DATA_PATH / "pets_processed_fur.csv" # processed csv w
 AI_PETS_PATH = DATA_PATH / "pets_ai.csv" # csv used to train model
 AI_FUR_PETS_PATH = DATA_PATH / "pets_ai_fur.csv" # csv used to train model with "correct" fur
 DESC_PETS_PATH = DATA_PATH / "pets_desc.csv"
+INFERRED_PETS_PATH = DATA_PATH / "pets_inferred.csv"
+# INFERRED_FUR_PETS_PATH = DATA_PATH / "pets_inferred_fur.csv"
 
 BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
 COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"

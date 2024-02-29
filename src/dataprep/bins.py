@@ -141,3 +141,6 @@ def get_photo_amt_bin(amt: int, *, oob_action: OobAction = "error") -> str:
         return str(amt)
     else:
         return ">=6"
+    
+
+ALLOWED_LANGS = {"un", "English", "Chinese", "Malay", "Tamil"}

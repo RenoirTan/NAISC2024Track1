@@ -57,10 +57,10 @@ def detect_language(
     tb = TextBlob(text)
     cnt = Counter()
     for sentence in tb.sentences:
-        language = likeliest_language(text, allowed_langs)
+        language = likeliest_language(str(sentence), allowed_langs)
         if type(remapping) == dict:
-            remapped = remapping.get(language, language)
-        cnt[remapped] += 1
+            language = remapping.get(language, language)
+        cnt[language] += 1
     if len(cnt) == 0:
         return "un"
     else:
