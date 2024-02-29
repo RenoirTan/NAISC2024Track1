@@ -16,7 +16,8 @@ def create_model(type: ModelType = "binary"):
     n_categories = 2 if type == "binary" else 5
     return tf.keras.models.Sequential([
         Dense(64, activation="relu"),
-        Dense(128, activation="relu"),
+        Dense(64, activation="relu"),
+        Dense(64, activation="relu"),
         Dropout(0.5),
         Dense(n_categories, activation="softmax"),
     ])
