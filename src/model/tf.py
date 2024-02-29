@@ -1,13 +1,20 @@
 import pickle
+import typing as t
 
 import pandas as pd
 import tensorflow as tf
 from tensorflow.keras.layers import Dense, Dropout
 
-from src.dataprep.meta import SKPREPROCESS_PATH, TFMODEL_PATH
+from src.dataprep.meta import SKPREPROCESS_PATH, TFMODEL_PATH, TFMODEL_SPEED_PATH
 
 
-def create_model(n_categories: int = 2):
+ModelType = t.Literal["binary", "speed"]
+
+
+def create_model(type: ModelType = "binary"):
+    if type not in {"binary", "speed"}:
+        raise ValueError(f"unknown model type: {type}")
+    n_categories = 2 if type == "binary" else 5
     return tf.keras.models.Sequential([
         Dense(128, activation="relu"),
         Dropout(0.5),
@@ -30,6 +37,10 @@ def load_preprocessor():
 
 def load_model():
     return tf.keras.saving.load_model(str(TFMODEL_PATH))
+
+
+def load_speed_model():
+    return tf.keras.saving.load_model(str(TFMODEL_SPEED_PATH))
 
 
 def transform(col_trans, pets_df: pd.DataFrame):
