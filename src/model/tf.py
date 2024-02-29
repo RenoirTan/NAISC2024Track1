@@ -1,6 +1,7 @@
 import pickle
 import typing as t
 
+import numpy as np
 import pandas as pd
 import tensorflow as tf
 from tensorflow.keras.layers import Dense, Dropout
@@ -46,5 +47,10 @@ def transform(col_trans, pets_df: pd.DataFrame):
     return col_trans.transform(pets_df)
 
 
-def predict(model, pets):
+def predict_proba(model, pets):
     return model.predict(pets)
+
+
+def predict(model, pets):
+    proba = predict_proba(model, pets)
+    return np.array([np.argmax(p) for p in proba])
