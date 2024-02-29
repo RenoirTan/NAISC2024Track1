@@ -7,12 +7,12 @@ DATA_PATH = ROOT_PATH / "data" # directory for all the csv
 
 ORIG_PETS_PATH = DATA_PATH / "pets_prepared.csv" # the juicy stuff
 CLEAN_PETS_PATH = DATA_PATH / "pets_clean.csv" # cleaned csv
-CLEAN_FUR_PETS_PATH = DATA_PATH / "pets_clean_fur.csv" # cleaned csv with "correct" fur length
-PROCESSED_PETS_PATH = DATA_PATH / "pets_processed.csv" # processed csv
-PROCESSED_FUR_PETS_PATH = DATA_PATH / "pets_processed_fur.csv" # processed csv with "correct" fur
-AI_PETS_PATH = DATA_PATH / "pets_ai.csv" # csv used to train model
-AI_FUR_PETS_PATH = DATA_PATH / "pets_ai_fur.csv" # csv used to train model with "correct" fur
-DESC_PETS_PATH = DATA_PATH / "pets_desc.csv"
+# CLEAN_FUR_PETS_PATH = DATA_PATH / "pets_clean_fur.csv" # cleaned csv with "correct" fur length
+# PROCESSED_PETS_PATH = DATA_PATH / "pets_processed.csv" # processed csv
+# PROCESSED_FUR_PETS_PATH = DATA_PATH / "pets_processed_fur.csv" # processed csv with "correct" fur
+# AI_PETS_PATH = DATA_PATH / "pets_ai.csv" # csv used to train model
+# AI_FUR_PETS_PATH = DATA_PATH / "pets_ai_fur.csv" # csv used to train model with "correct" fur
+# DESC_PETS_PATH = DATA_PATH / "pets_desc.csv"
 INFERRED_PETS_PATH = DATA_PATH / "pets_inferred.csv"
 INFERRED_FUR_PETS_PATH = DATA_PATH / "pets_inferred_fur.csv"
 
