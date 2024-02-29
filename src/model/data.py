@@ -28,21 +28,21 @@ EVIDENCE_COLS_2 = {
     "AgeBins",
     "BreedBins",
     # "Gender",
-    "Color1",
-    "MaturitySize",
+    # "Color1",
+    # "MaturitySize",
     "FurLength",
-    # "Vaccinated",
-    # "Dewormed",
-    # "Sterilized",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
     "Health",
     "QuantityBins",
-    "FeeBins",
+    # "FeeBins",
     "StateBins",
-    "VideoAmtBins",
+    # "VideoAmtBins",
     "PhotoAmtBins",
     # "BreedPure",
     # "ColorAmt",
-    "NameorNO"
+    # "NameorNO"
 }
 
 LABEL_COL = "Adopted"
