@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import typing as t
 
 import numpy as np
 import pandas as pd
@@ -226,68 +227,40 @@ class Pet:
             name_or_no=pets_df.loc[i, "NameorNO"],
             description=description
         )
-    
-    """
-    @classmethod
-    def pets_df_to_array(cls, pets_df: pd.DataFrame):
-        return list(cls.from_pets_df(pets_df, i).to_list() for i in pets_df.index)
-    """
 
     def to_df(self) -> pd.DataFrame:
-        return pd.DataFrame({
-            "Type": [self.type],
-            "Age": [self.age],
-            "AgeBins": [self.age_bin()],
-            "Breed1": [self.breed1_id()],
-            "Gender": [self.gender_id()],
-            "Color1": [self.color1_id()],
-            "MaturitySize": [self.maturity_size_id()],
-            "ExpectedFurLength": [self.expected_fur_length_id()],
-            "FurLength": [self.fur_length_id()],
-            "Vaccinated": [self.vaccinated_id()],
-            "Dewormed": [self.dewormed_id()],
-            "Sterilized": [self.sterilized_id()],
-            "Health": [self.health_id()],
-            "QuantityBins": [self.quantity_bin()],
-            "FeeBins": [self.fee_bin()],
-            "BreedBins": [self.breed1_bin()],
-            "StateBins": [self.state_bin()],
-            "State": [self.state_id()],
-            "VideoAmtBins": [self.video_amt_bin()],
-            "PhotoAmtBins": [self.photo_amt_bin()],
-            "BreedPure": [self.breed_pure_id()],
-            "ColorAmt": [self.color_amt],
-            "NameorNO": [self.name_or_no_id()],
-            "DescriptionLength": [self.description_len()],
-            "DescriptionLengthBins": [self.description_len_bin()],
-            "DescriptionSentiment": [self.sentiment()],
-            "DescriptionSentimentNorm": [normalized_sentiment(self.sentiment())],
-            "DescriptionPositive": [self.sentiment() > 0],
-            "DescriptionLanguage": [self.language()]
-        })
-    
-    """
-    def to_list(self) -> np.ndarray:
-        pet = [
-            self.type_id(),
-            AGE_BINS.index(self.age_bin()),
-            self.breed1_id(),
-            self.gender_id(),
-            self.color1_id(),
-            self.maturity_size_id(),
-            self.fur_length_id(),
-            self.vaccinated_id(),
-            self.dewormed_id(),
-            self.sterilized_id(),
-            self.health_id(),
-            QUANTITY_BINS.index(self.quantity_bin()),
-            FEE_BINS.index(self.fee_bin()),
-            self.state_id(),
-            VIDEO_BINS.index(self.video_amt_bin()),
-            PHOTO_BINS.index(self.photo_amt_bin()),
-            int(self.breed_pure_id() == "Y"),
-            self.color_amt,
-            int(self.name_or_no_id() == "Y")
-        ]
-        return np.array(pet)
-    """
+        return pets_to_df([self])
+        
+
+def pets_to_df(pets: t.Iterable[Pet]) -> pd.DataFrame:
+    return pd.DataFrame({
+        "Type": [pet.type for pet in pets],
+        "Age": [pet.age for pet in pets],
+        "AgeBins": [pet.age_bin() for pet in pets],
+        "Breed1": [pet.breed1_id() for pet in pets],
+        "Gender": [pet.gender_id() for pet in pets],
+        "Color1": [pet.color1_id() for pet in pets],
+        "MaturitySize": [pet.maturity_size_id() for pet in pets],
+        "ExpectedFurLength": [pet.expected_fur_length_id() for pet in pets],
+        "FurLength": [pet.fur_length_id() for pet in pets],
+        "Vaccinated": [pet.vaccinated_id() for pet in pets],
+        "Dewormed": [pet.dewormed_id() for pet in pets],
+        "Sterilized": [pet.sterilized_id() for pet in pets],
+        "Health": [pet.health_id() for pet in pets],
+        "QuantityBins": [pet.quantity_bin() for pet in pets],
+        "FeeBins": [pet.fee_bin() for pet in pets],
+        "BreedBins": [pet.breed1_bin() for pet in pets],
+        "StateBins": [pet.state_bin() for pet in pets],
+        "State": [pet.state_id() for pet in pets],
+        "VideoAmtBins": [pet.video_amt_bin() for pet in pets],
+        "PhotoAmtBins": [pet.photo_amt_bin() for pet in pets],
+        "BreedPure": [pet.breed_pure_id() for pet in pets],
+        "ColorAmt": [pet.color_amt for pet in pets],
+        "NameorNO": [pet.name_or_no_id() for pet in pets],
+        "DescriptionLength": [pet.description_len() for pet in pets],
+        "DescriptionLengthBins": [pet.description_len_bin() for pet in pets],
+        "DescriptionSentiment": [pet.sentiment() for pet in pets],
+        "DescriptionSentimentNorm": [normalized_sentiment(pet.sentiment()) for pet in pets],
+        "DescriptionPositive": [pet.sentiment() > 0 for pet in pets],
+        "DescriptionLanguage": [pet.language() for pet in pets]
+    })
