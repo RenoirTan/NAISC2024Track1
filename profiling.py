@@ -1,35 +1,39 @@
-from src.dataprep.meta import PROCESSED_PETS_PATH
+from src.dataprep.meta import INFERRED_PETS_PATH
 
 import pandas as pd
 from ydata_profiling import ProfileReport
 
-pets_df = pd.read_csv(PROCESSED_PETS_PATH)
+pets_df = pd.read_csv(INFERRED_PETS_PATH)
 
 subset_df = pets_df[[
+    "Adopted",
     "AdoptionSpeed",
-    "Type",
     "Age",
     "Breed1",
     "Breed2",
-    "Gender",
+    "BreedPure",
     "Color1",
     "Color2",
     "Color3",
-    "MaturitySize",
-    "FurLength",
-    "Vaccinated",
-    "Dewormed",
-    "Sterilized",
-    "Health",
-    "Quantity",
-    "Fee",
-    "State",
-    "VideoAmt",
-    "PhotoAmt",
-    "BreedPure",
     "ColorAmt",
+    "DescriptionLanguage",
+    "DescriptionLength",
+    "DescriptionSentimentNorm",
+    "Dewormed",
+    "ExpectedFurLength",
+    "Fee",
+    "FurLength",
+    "Gender",
+    "Health",
+    "MaturitySize",
     "NameorNO",
-    "Adopted"
+    "PhotoAmt",
+    "Quantity",
+    "State",
+    "Sterilized",
+    "Type",
+    "Vaccinated",
+    "VideoAmt"
 ]]
 
 profile = ProfileReport(subset_df, title="Profiling Report", explorative=True)
