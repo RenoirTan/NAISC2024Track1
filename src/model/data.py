@@ -77,11 +77,11 @@ _ecoli = {
 BASE_EVIDENCE_COLS = _ecoli | {"FurLength"}
 EFUR_EVIDENCE_COLS = _ecoli | {"ExpectedFurLength"}
 DESC_EVIDENCE_COLS = (
-    _ecoli | {"FurLength", "DescriptionLength", "DescriptionSentimentNorm", "DescriptionLanguage"}
+    _ecoli | {"FurLength", "DescriptionLengthBins", "DescriptionSentimentNorm", "DescriptionLanguage"}
 )
 EFDC_EVIDENCE_COLS = _ecoli | {
     "ExpectedFurLength",
-    "DescriptionLength",
+    "DescriptionLengthBins",
     "DescriptionSentimentNorm",
     "DescriptionLanguage"
 }
@@ -126,6 +126,7 @@ CATEGORICAL_COLS = {
     "Adopted",
     "AdoptedName",
     "DescriptionLanguage",
+    "DescriptionLengthBins",
 }
 
 NUMERICAL_COLS = {

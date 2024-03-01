@@ -10,6 +10,7 @@ from src.dataprep.bins import (
     VIDEO_BINS,
     PHOTO_BINS,
     get_breed_bin,
+    get_description_length_bin,
     get_state_bin,
     get_age_bin,
     get_quantity_bin,
@@ -171,6 +172,9 @@ class Pet:
     def description_len(self) -> int:
         self.description_length = self._desc_len()
         return self.description_length
+    
+    def description_len_bin(self) -> str:
+        return get_description_length_bin(self.description_len(), oob_action="closest")
 
     def _desc_sent(self) -> float:
         return (
@@ -255,9 +259,10 @@ class Pet:
             "ColorAmt": [self.color_amt],
             "NameorNO": [self.name_or_no_id()],
             "DescriptionLength": [self.description_len()],
+            "DescriptionLengthBins": [self.description_len_bin()],
             "DescriptionSentiment": [self.sentiment()],
             "DescriptionSentimentNorm": [normalized_sentiment(self.sentiment())],
-            "DescriptionPositive": [self.sentiment() >= 0],
+            "DescriptionPositive": [self.sentiment() > 0],
             "DescriptionLanguage": [self.language()]
         })
     

@@ -47,6 +47,8 @@ PHOTO_BINS = ["0", "1", "2", "3", "4", "5", ">=6"]
 
 QUANTITY_BINS = ["1", "2", "3", "4", "5", ">=6"]
 
+DESCRIPTION_LENGTH_BINS = ["0", "[1, 120)", "[120, 240)", "[240, 480)", ">=480"]
+
 def get_age_bin(age: int, *, oob_action: OobAction = "error") -> str | None:
     if age < 0:
         if oob_action == "error":
@@ -141,6 +143,26 @@ def get_photo_amt_bin(amt: int, *, oob_action: OobAction = "error") -> str:
         return str(amt)
     else:
         return ">=6"
+
+
+def get_description_length_bin(length: int, *, oob_action: OobAction = "error") -> str:
+    if length < 0:
+        if oob_action == "error":
+            raise ValueError("length cannot be less than 0")
+        elif oob_action == "none":
+            return None
+        else:
+            return "0"
+    elif length == 0:
+        return "0"
+    elif 1 <= length < 120:
+        return "[1, 120)"
+    elif 120 <= length < 240:
+        return "[120, 240)"
+    elif 240 <= length < 480:
+        return "[240, 480)"
+    else:
+        return ">=480"
     
 
 ALLOWED_LANGS = {"un", "English", "Chinese", "Malay", "Tamil"}
