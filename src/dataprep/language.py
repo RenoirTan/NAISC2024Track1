@@ -5,6 +5,8 @@ from polyglot.detect import Detector
 from polyglot.detect.base import UnknownLanguage
 from textblob import TextBlob
 
+from .bins import ALLOWED_LANGS
+
 
 def text_length(text: str) -> int:
     """
@@ -65,3 +67,9 @@ def detect_language(
         return "un"
     else:
         return max(cnt)
+
+
+def detect_allowed_language(text: str) -> str:
+    al = ALLOWED_LANGS | {"Indonesian"}
+    rm = {"Indonesian": "Malay"}
+    return detect_language(text, allowed_langs=al, remapping=rm)

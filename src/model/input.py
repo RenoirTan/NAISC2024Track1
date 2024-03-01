@@ -31,6 +31,18 @@ from src.dataprep.mappings import (
     get_sterilized_id,
     get_health_id
 )
+from src.dataprep.vet import expected_breed_fur
+from src.dataprep.language import (
+    detect_allowed_language,
+    text_weighted_length,
+    text_sentiment
+)
+
+
+def normalized_sentiment(raw: float) -> float:
+    u = 0.201147
+    s = 0.181669
+    return (raw - u) / s
 
 
 @dataclass
@@ -58,6 +70,10 @@ class Pet:
     breed2: int | str = 0
     color2: int | str = 0
     color3: int | str = 0
+    description: str = ""
+    description_length: int | None = None
+    description_sentiment: float | None = None
+    description_language: str | None = None
     
     def type_id(self) -> int | None:
         return get_type_id(self.type)
@@ -94,6 +110,15 @@ class Pet:
     
     def fur_length_id(self) -> int | None:
         return get_fur_length_id(self.fur_length)
+    
+    def expected_fur_length_id(self) -> int | None:
+        b1 = self.breed1_id() if self.breed1 != 0 else 0
+        b2 = self.breed1_id() if self.breed2 != 0 else 0
+        allowed = expected_breed_fur(b1, b2, strict=False)
+        fur_length_id = self.fur_length_id()
+        if fur_length_id not in allowed:
+            return expected_breed_fur(b1, b2, strict=True)
+        return fur_length_id
     
     def vaccinated_id(self) -> int | None:
         return get_vaccinated_id(self.vaccinated)
@@ -136,9 +161,42 @@ class Pet:
             return "Y" if self.name_or_no else "N"
         else:
             return self.name_or_no
+    
+    def _desc_len(self) -> int:
+        return (
+            text_weighted_length(self.description)
+            if self.description_length is None else self.description_length
+        )
+    
+    def description_len(self) -> int:
+        self.description_length = self._desc_len()
+        return self.description_length
+
+    def _desc_sent(self) -> float:
+        return (
+            text_sentiment(self.description)
+            if self.description_sentiment is None else self.description_sentiment
+        )
+        
+    def sentiment(self) -> float:
+        self.description_sentiment = self._desc_sent()
+        return self.description_sentiment
+    
+    def _desc_lang(self) -> str:
+        return (
+            detect_allowed_language(self.description)
+            if self.description_language is None else self.description_language
+        )
+    
+    def language(self) -> str:
+        self.description_language = self._desc_lang()
+        return self.description_language
         
     @classmethod
     def from_pets_df(cls, pets_df: pd.DataFrame, i: str | int):
+        description = pets_df.loc["Description"]
+        if description is None:
+            description = ""
         return cls(
             type=int(pets_df.loc[i, "Type"]),
             age=int(pets_df.loc[i, "Age"]),
@@ -161,7 +219,8 @@ class Pet:
             photo_amt=int(pets_df.loc[i, "PhotoAmt"]),
             breed_pure=pets_df.loc[i, "BreedPure"],
             color_amt=int(pets_df.loc[i, "ColorAmt"]),
-            name_or_no=pets_df.loc[i, "NameorNO"]
+            name_or_no=pets_df.loc[i, "NameorNO"],
+            description=description
         )
     
     """
@@ -179,6 +238,7 @@ class Pet:
             "Gender": [self.gender_id()],
             "Color1": [self.color1_id()],
             "MaturitySize": [self.maturity_size_id()],
+            "ExpectedFurLength": [self.expected_fur_length_id()],
             "FurLength": [self.fur_length_id()],
             "Vaccinated": [self.vaccinated_id()],
             "Dewormed": [self.dewormed_id()],
@@ -194,6 +254,11 @@ class Pet:
             "BreedPure": [self.breed_pure_id()],
             "ColorAmt": [self.color_amt],
             "NameorNO": [self.name_or_no_id()],
+            "DescriptionLength": [self.description_len()],
+            "DescriptionSentiment": [self.sentiment()],
+            "DescriptionSentimentNorm": [normalized_sentiment(self.sentiment())],
+            "DescriptionPositive": [self.sentiment() >= 0],
+            "DescriptionLanguage": [self.language()]
         })
     
     """
