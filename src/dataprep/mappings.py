@@ -170,7 +170,8 @@ MATURITY_SIZE_NAMES = ["Not Specified", "Small", "Medium", "Large", "Extra Large
 get_maturity_size_name, get_maturity_size_id = create_mapper(MATURITY_SIZE_NAMES)
 
 # The pdf is wrong! 1 is not "Short" it's "Small"!
-FUR_LENGTH_NAMES = ["Not Specified", "Small", "Medium", "Long"]
+# In the csv, 
+FUR_LENGTH_NAMES = ["Not Specified", "Short", "Medium", "Long"]
 get_fur_length_name, get_fur_length_id = create_mapper(FUR_LENGTH_NAMES)
 
 HEALTH_NAMES = ["Not Specified", "Healthy", "Minor Injury", "Serious Injury"]
