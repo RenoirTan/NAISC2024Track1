@@ -176,7 +176,7 @@ DESC_EVIDENCE_COLS = {
     "BreedPure",
     "ColorAmt",
     "NameorNO",
-    "DescriptionLength",
+    "DescriptionLengthBins",
     "DescriptionSentimentNorm",
     "DescriptionLanguage"
 }
@@ -207,7 +207,7 @@ EFDC_EVIDENCE_COLS = {
     "BreedPure",
     "ColorAmt",
     "NameorNO",
-    "DescriptionLength",
+    "DescriptionLengthBins",
     "DescriptionSentimentNorm",
     "DescriptionLanguage"
 }
