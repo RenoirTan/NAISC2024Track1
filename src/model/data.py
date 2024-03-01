@@ -1,6 +1,9 @@
+import typing as t
+
 import pandas as pd
 
 
+"""
 EVIDENCE_COLS = {
     "Type",
     "AgeBins",
@@ -44,15 +47,16 @@ EVIDENCE_COLS_2 = {
     # "ColorAmt",
     # "NameorNO"
 }
+"""
 
-EVIDENCE_COLS_3 = {
+_ecoli = {
     "Type",
     "AgeBins",
     "Breed1",
     "Gender",
     "Color1",
     "MaturitySize",
-    "FurLength",
+    # "FurLength",
     "Vaccinated",
     "Dewormed",
     "Sterilized",
@@ -65,6 +69,18 @@ EVIDENCE_COLS_3 = {
     "BreedPure",
     "ColorAmt",
     "NameorNO",
+    # "DescriptionLength",
+    # "DescriptionSentimentNorm",
+    # "DescriptionLanguage"
+}
+
+BASE_EVIDENCE_COLS = _ecoli | {"FurLength"}
+EFUR_EVIDENCE_COLS = _ecoli | {"ExpectedFurLength"}
+DESC_EVIDENCE_COLS = (
+    _ecoli | {"FurLength", "DescriptionLength", "DescriptionSentimentNorm", "DescriptionLanguage"}
+)
+EFDC_EVIDENCE_COLS = _ecoli | {
+    "ExpectedFurLength",
     "DescriptionLength",
     "DescriptionSentimentNorm",
     "DescriptionLanguage"
@@ -87,6 +103,8 @@ CATEGORICAL_COLS = {
     "MaturitySizeName",
     "FurLength",
     "FurLengthName",
+    "ExpectedFurLength",
+    "ExpectedFurLengthName",
     "Vaccinated",
     "VaccinatedName",
     "Dewormed",
@@ -124,6 +142,7 @@ NUMERICAL_COLS = {
     "DescriptionSentimentNorm",
 }
 
+"""
 PROCESSED_CATEGORICAL_COLS = {
     "Type",
     "TypeName",
@@ -174,9 +193,10 @@ PROCESSED_NUMERICAL_COLS = {
     "DescriptionSentiment",
     "DescriptionSentimentNorm",
 }
+"""
 
 
-def extract(pets_df: pd.DataFrame):
+def extract(pets_df: pd.DataFrame, columns: t.List[str]):
     labels = pets_df[LABEL_COL].values.tolist()
-    evidence = [pets_df.loc[i, list(EVIDENCE_COLS)] for i in pets_df.index]
+    evidence = [pets_df.loc[i, list(columns)] for i in pets_df.index]
     return evidence, labels
