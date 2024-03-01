@@ -199,7 +199,7 @@ class Pet:
         
     @classmethod
     def from_pets_df(cls, pets_df: pd.DataFrame, i: str | int):
-        description = pets_df.loc["Description"]
+        description = pets_df.loc[i, "Description"]
         if description is None:
             description = ""
         return cls(

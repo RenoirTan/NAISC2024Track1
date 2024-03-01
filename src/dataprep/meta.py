@@ -15,6 +15,7 @@ CLEAN_PETS_PATH = DATA_PATH / "pets_clean.csv" # cleaned csv
 # DESC_PETS_PATH = DATA_PATH / "pets_desc.csv"
 INFERRED_PETS_PATH = DATA_PATH / "pets_inferred.csv"
 # INFERRED_FUR_PETS_PATH = DATA_PATH / "pets_inferred_fur.csv"
+DUMMY_PETS_PATH = DATA_PATH / "dummy.csv"
 
 BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
 COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"
