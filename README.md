@@ -91,9 +91,47 @@ source venv-ydata/bin/activate
 
 ## Models
 
+With respect to the project requirements, I could opt to either classify which adoption speed a pet would fall under or to use regression to figure out roughly what a pet's adoption speed would be. Classification would allow me to get a definite answer for a pet's adoption speed but is may be susceptible to the following scenario.
+
+Let the probability distribution for a pet's adoption rate be the following:
+
+```python
+np.ndarray([[0.1 0.3 0.1 0.1 0.4]])
+```
+
+In this case, since index 4 has the highest probability, the model would predict that the pet does not get adopted. However, if we were to combine the cumulative probability of indices 0 to 3 (i.e. pet gets adopted), we get 0.6, which is higher than the probability that the pet is not adopted. The way to resolve this situation is not obvious and it would probably be better for the model to return a single number indicating the pet's adoption speed. This is where regression comes in. In regression, the model returns a continuous number corresponding to the pet's adoption speed. Although the resulting value is float, we can find the closest integer adoption speed to the value. For example, we can resolve a value of 2.6 to an adoption speed of 3.
+
+Hence, there are 2 ways I can predict a pet's adoption speed, using a classifier or a regressor.
+
+My submission currently has 6 models, stored under "saved_model". 3 of the models were created using scikit-learn while the other 3 were created using tensorflow. The scikit-learn models start with "skmodel" while the tensorflow models start with "tfmodel". As tensorflow did not have a satisfactory API for preprocessing data, I had to use scikit-learn to transform some of the evidence columns as well. The files for this preprocessing step have names which start with "skpre". Instructions on how to use them will be detailed later on.
+
+To train the scikit-learn model, open the file called "model.ipynb" in the root of the project. For the tensorflow model, use the file "deepmodel.ipynb".
+
+The scikit-learn models can be split into 3 types:
+
+- "binary classifier" model, stored under "saved_model/skmodel.pkl"
+- "speed classifier" model, stored under "saved_model/skmodel_speed.pkl"
+- "speed regressor" model, stored under "saved_model/skmodel_regrs.pkl"
+
+These models are loaded in the file "input_sk.ipynb" so that you can test them with different inputs.
+
+The tensorflow models can also be split into those 3 types:
+
+- "binary classifier" model, stored under "saved_model/tfmodel.keras"
+- "speed classifier" model, stored under "saved_model/tfmodel_speed.pkl"
+- "speed regressor" model, stored under "saved_model/tfmodel_regrs.pkl"
+
+The tensorflow models have their corresponding preprocessing steps in a separate file:
+
+- "saved_model/tfmodel.keras" has "saved_model/skpre.pkl"
+- "saved_model/tfmodel_speed.keras" has "saved_model/skpre_speed.keras"
+- "saved_model/tfmodel_regrs.keras" has "saved_model/skpre_regrs.keras"
+
+The tensorflow models and their corresponding preprocessing steps are loaded in "input_tf.ipynb" as an example.
+
 ### Current Models
 
-For scikit-learn `vr`:
+For scikit-learn `vr` (speed regression):
 
 ```python
 mean_squared_error=1.136858836022136
@@ -101,12 +139,12 @@ mean_absolute_error=0.8928403700225959
 r2_score=0.1924100318614298
 ```
 
-For tensorflow `d3`:
+For tensorflow `d3r` (speed regression):
 
 ```python
-mean_squared_error=1.205319
-mean_absolute_error=0.9054802
-r2_score=0.14377797
+mean_squared_error=1.2012107
+mean_absolute_error=0.9098338
+r2_score=0.14669639
 ```
 
 ### scikit-learn Classifiers
@@ -397,7 +435,7 @@ EFDC_EVIDENCE_COLS = {
 
 ## Performance Report
 
-The performance report for different models can be found in `./performance.xlsx`. The sheet named "sklearn-speed" contains scores for the different models and the different evidence columns fed into each model. This works similarly for the sheet named "tf-speed".
+The performance report for different models can be found in `./performance.xlsx`. The sheets with suffix "-class" are for the classifier models, and contain accuracy scores for the different models and different evidence columns used. For the sheets with suffix "-regrs", they are for the regressor models and contain mean squared error, mean absolute error and R2 score data for each model.
 
 ## References
 
