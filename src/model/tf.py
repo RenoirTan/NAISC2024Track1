@@ -3,10 +3,12 @@ import typing as t
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 import tensorflow as tf
 from tensorflow.keras.layers import Dense, Dropout
 
-from src.dataprep.meta import SKPREPROCESS_PATH, SKPREPROCESS_SPEED_PATH, TFMODEL_PATH, TFMODEL_SPEED_PATH
+from src.dataprep.meta import SKPREPROCESS_PATH, SKPREPROCESS_REGRS_PATH, SKPREPROCESS_SPEED_PATH, TFMODEL_PATH, TFMODEL_REGRS_PATH, TFMODEL_SPEED_PATH
+from .output import closest_adoption_speed
 from .switches import ModelOutput, ModelType
 
 
@@ -34,17 +36,34 @@ def compile_model(model, output: ModelOutput = "classifier"):
     )
 
 
-def load_preprocessor():
+def load_binary_preprocessor() -> ColumnTransformer:
     with SKPREPROCESS_PATH.open("rb") as f:
         return pickle.load(f)
 
 
-def load_speed_preprocessor():
+def load_speed_preprocessor() -> ColumnTransformer:
     with SKPREPROCESS_SPEED_PATH.open("rb") as f:
+        return pickle.load(f)
+    
+    
+def load_regrs_preprocessor() -> ColumnTransformer:
+    with SKPREPROCESS_REGRS_PATH.open("rb") as f:
         return pickle.load(f)
 
 
-def load_model():
+def load_preprocessor(
+    model_type: ModelType = "binary",
+    model_output: ModelOutput = "classifier"
+) -> ColumnTransformer:
+    if model_type == "binary" and model_output == "regressor":
+        raise ValueError("no binary regression model")
+    return (
+        load_regrs_preprocessor() if model_output == "regressor" else
+        load_speed_preprocessor() if model_type == "speed" else load_binary_preprocessor()
+    )
+
+
+def load_binary_model():
     return tf.keras.saving.load_model(str(TFMODEL_PATH))
 
 
@@ -52,18 +71,28 @@ def load_speed_model():
     return tf.keras.saving.load_model(str(TFMODEL_SPEED_PATH))
 
 
-def transform(col_trans, pets_df: pd.DataFrame):
+def load_regrs_model():
+    return tf.keras.saving.load_model(str(TFMODEL_REGRS_PATH))
+
+
+def load_model(model_type: ModelType = "binary", model_output: ModelOutput = "classifier"):
+    if model_type == "binary" and model_output == "regressor":
+        raise ValueError("no binary regression model")
+    return (
+        load_regrs_model() if model_output == "regressor" else
+        load_speed_model() if model_type == "speed" else load_binary_model()
+    )
+
+
+def transform(col_trans: ColumnTransformer, pets_df: pd.DataFrame):
     return col_trans.transform(pets_df)
 
 
-def predict_proba(model, pets):
-    return model.predict(pets)
+def predict_classifier(model, transformed_evidence) -> t.List[t.Tuple[int, np.ndarray]]:
+    probabilities = model.predict(transformed_evidence)
+    return [(int(np.argmax(probs)), probs) for probs in probabilities]
 
 
-def predict_best(model, pets):
-    proba = predict_proba(model, pets)
-    return np.array([np.argmax(p) for p in proba])
-
-
-def predict(model, pets):
-    return model.predict(pets)
+def predict_regressor(model, transformed_evidence) -> t.List[t.Tuple[int, float]]:
+    raws = model.predict(transformed_evidence)
+    return [(closest_adoption_speed(raw[0]), float(raw[0])) for raw in raws]

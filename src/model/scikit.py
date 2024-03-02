@@ -32,7 +32,7 @@ def load_pipeline(
         raise ValueError("no binary regression model")
     return (
         load_regrs_pipeline() if model_output == "regressor" else
-        load_speed_pipeline() if model_type == "speed" else load_pipeline()
+        load_speed_pipeline() if model_type == "speed" else load_binary_pipeline()
     )
 
 
