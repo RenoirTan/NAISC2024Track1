@@ -10,6 +10,7 @@ SELECTED_COLUMNS = {
     "Adopted",
     "AdoptionSpeed",
     "Age",
+    "AgeBins",
     "Breed1",
     "Breed2",
     "BreedPure",
@@ -19,6 +20,7 @@ SELECTED_COLUMNS = {
     "ColorAmt",
     "DescriptionLanguage",
     "DescriptionLength",
+    "DescriptionPositive",
     "DescriptionSentimentNorm",
     "Dewormed",
     "ExpectedFurLength",
@@ -29,12 +31,14 @@ SELECTED_COLUMNS = {
     "MaturitySize",
     "NameorNO",
     "PhotoAmt",
+    "PhotoAmtBins",
     "Quantity",
     "State",
     "Sterilized",
     "Type",
     "Vaccinated",
-    "VideoAmt"
+    "VideoAmt",
+    "VideoAmtBins"
 }
 
 type_schema = {
@@ -49,6 +53,10 @@ profile = ProfileReport(
     subset_df,
     title="Pets EDA",
     explorative=True,
-    type_schema=type_schema
+    type_schema=type_schema,
+    correlations={
+        "cramers": {"calculate": True},
+        "pearson": {"calculate": True}
+    }
 )
 profile.to_file("report.html")

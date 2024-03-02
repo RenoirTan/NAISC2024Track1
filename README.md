@@ -109,6 +109,10 @@ There are 2 notebooks that are used to infer more columns: "breedfur.ipynb" and 
 
 After inferring data, you can now run "eda.ipynb" as well as "profiling.py".
 
+"eda.ipynb" should contain graphs showing the distribution of pets within each criterion and the adoption rate for each category.
+
+"profiling.py" uses `ydata-profiling` to generate a file called "report.html" that crucially has correlation and association data between variables. Some association and correlation data will be referred to in "eda.ipynb". However, since most association and correlation coefficients are weak, I will only refer to some of those coefficients if they are significant enough.
+
 ## Models
 
 With respect to the project requirements, I could opt to either classify which adoption speed a pet would fall under or to use regression to figure out roughly what a pet's adoption speed would be. Classification would allow me to get a definite answer for a pet's adoption speed but is may be susceptible to the following scenario.
@@ -487,6 +491,11 @@ EFDC_EVIDENCE_COLS = {
 
 The performance report for different models can be found in `./performance.xlsx`. The sheets with suffix "-class" are for the classifier models, and contain accuracy scores for the different models and different evidence columns used. For the sheets with suffix "-regrs", they are for the regressor models and contain mean squared error, mean absolute error and R2 score data for each model.
 
+## Ethics
+
+
+
 ## References
 
-[How to Improve Machine Learning Code Quality with Scikit-learn Pipeline and ColumnTransformer](https://www.freecodecamp.org/news/machine-learning-pipeline/)
+1. [How to Improve Machine Learning Code Quality with Scikit-learn Pipeline and ColumnTransformer](https://www.freecodecamp.org/news/machine-learning-pipeline/)
+2. [How to Interpret Cramer's V (With Examples)](https://www.statology.org/interpret-cramers-v/)
