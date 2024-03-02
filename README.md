@@ -156,17 +156,45 @@ For testing purposes, you may use the tensorflow "speed regressor" model. If it 
 For scikit-learn `vr` (speed regression):
 
 ```python
-mean_squared_error=1.136858836022136
-mean_absolute_error=0.8928403700225959
-r2_score=0.1924100318614298
+mean_squared_error=1.136833782652686
+mean_absolute_error=0.8928150346910755
+r2_score=0.19242782901371913
+```
+
+`rf` (speed classification):
+
+```python
+accuracy=0.41080360120040016
+```
+
+`rf` (binary classification):
+
+```python
+sensitivity=0.9418282548476454
+specificity=0.3085234093637455
+accuracy=0.7659219739913304
 ```
 
 For tensorflow `d3r` (speed regression):
 
 ```python
-mean_squared_error=1.2012107
-mean_absolute_error=0.9098338
-r2_score=0.14669639
+mean_squared_error=1.1999121
+mean_absolute_error=0.905989
+r2_score=0.14761895
+```
+
+`d3c` (speed classification):
+
+```python
+accuracy=0.3981
+loss=1.3853
+```
+
+`d3c` (binary classification):
+
+```python
+accuracy=0.7556
+loss=0.5542
 ```
 
 ### scikit-learn Classifiers
