@@ -493,7 +493,9 @@ The performance report for different models can be found in `./performance.xlsx`
 
 ## Ethics
 
+Given the low correlation and association between the different variables and a pet's adoption rate, as well as the low accuracy (around 40% for classifier models) and high error of the models (>1 MSE for regressors), the models should only be used to supplement other methods of determining pet adoption rates, such as by consulting experienced and/or trained staff.
 
+Although the models have low accuracy, they could be used to determine which animal listings should be more prominently featured or promoted so that they can find a home quicker instead of never being adopted. However, the models should not be used to determine the order in which pets are listed on a page, but rather, a few animals which are not likely to be adopted can be inserted on the web page together with other listings.
 
 ## References
 
