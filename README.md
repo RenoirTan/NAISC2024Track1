@@ -89,6 +89,12 @@ pip install -r requirements-ydata.txt
 source venv-ydata/bin/activate
 ```
 
+Once this has been setup, you can now generate the profiling report:
+
+```bash
+python profiling.py
+```
+
 ## Models
 
 With respect to the project requirements, I could opt to either classify which adoption speed a pet would fall under or to use regression to figure out roughly what a pet's adoption speed would be. Classification would allow me to get a definite answer for a pet's adoption speed but is may be susceptible to the following scenario.
