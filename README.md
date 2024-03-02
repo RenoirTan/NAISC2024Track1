@@ -145,6 +145,8 @@ The tensorflow models have their corresponding preprocessing steps in a separate
 
 The tensorflow models and their corresponding preprocessing steps are loaded in "input_tf.ipynb" as an example.
 
+For testing purposes, you may use the tensorflow "speed regressor" model. If it cannot be run, you can fallback to the scikit-learn "speed regressor" model. See "input_tf.ipynb" and "input_sk.ipynb" for an example of how the models can be imported.
+
 ### Current Models
 
 For scikit-learn `vr` (speed regression):
