@@ -62,12 +62,32 @@ This should create a folder called "code" in the folder "Technical Assessment". 
 
 My submission uses Python 3.11.7 and has not been validated to work with lower versions of Python. In addition, my submission was developed on Linux and might not work on other operating systems.
 
+I also trained my models on an Nvidia GPU, so you may want to install the appropriate libraries for cuda.
+
 cd into "code" to install dependencies.
 
 ```bash
+pip install poetry
+poetry config virtualenvs.in-project true
+poetry install --no-root
+
+# activate the virtual environment
+poetry shell
 ```
 
-For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527), or the correlation table will not appear.
+Once this is done, a virtual environment will be created in the folder ".venv". You can direct VSCode to use this virtual environment to run the Jupyter notebooks.
+
+### ydata-profiling
+
+ydata-profiling is not compatible with `pandas>=2.1` as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527). As a result, another virtual environment must be created to use ydata-profiling.
+
+```bash
+python -m venv venv-ydata
+pip install -r requirements-ydata.txt
+
+# activate the virtual environment
+source venv-ydata/bin/activate
+```
 
 ## Models
 
