@@ -50,10 +50,20 @@ unzip Technical-Assessment-Downloads.zip
 cd "Technical Assessment"
 ```
 
+If you run `tree -L 1` you should see something like this:
+
+```
+.
+├── data
+└── Data_Dictionary_Pets.pdf
+```
+
 Then, assuming that the uploaded zip file's name is "tan_yi_kai_renoir.zip", run:
 
 ```bash
-unzip tan_yi_kai_renoir.zip
+mkdir code
+cd code
+unzip /path/to/tan_yi_kai_renoir.zip
 ```
 
 This should create a folder called "code" in the folder "Technical Assessment". You should be able to see the 2 folders "code" and "data" right next to each other.
