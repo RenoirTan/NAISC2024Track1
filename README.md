@@ -1,5 +1,72 @@
 # National AI Student Challenge 2024 (Track 1)
 
+This is my submission for NAISC 2024's Track 1, where we are supposed to predict pet adoption rate and better understand adopter's preferences.
+
+My project uses `seaborn` for data visualisation and `ydata-profiling` for a quick and easy way of obtaining multivariate data like correlation data. To predict the speed at which a pet is adopted, I have created 2 models using `scikit-learn` and `tensorflow`. More details on these models will be provided below.
+
+## Directory Structure
+
+This project assumes the following structure. There are 2 folders, `code` which is where the all of the code lives and is what is submitted, as well as `data` which contains the CSV files used for data analysis and training the models in `code`.
+
+
+```
+.
+├── code
+│   ├── breedfur.ipynb
+│   ├── cleanup.ipynb
+│   ├── deepmodel.ipynb
+│   ├── description.ipynb
+│   ├── dummy.ipynb
+│   ├── eda.ipynb
+│   ├── input_sk.ipynb
+│   ├── input_tf.ipynb
+│   ├── model.ipynb
+│   ├── old
+│   ├── performance.xlsx
+│   ├── profiling.py
+│   ├── README.md
+│   ├── report.html
+│   ├── requirements-tf.txt
+│   ├── requirements.txt
+│   ├── requirements-ydata.txt
+│   ├── saved_model
+│   ├── src
+│   ├── venv
+│   └── venv-ydata
+└── data
+    ├── breed_labels.csv
+    ├── color_labels.csv
+    ├── dummy.csv
+    ├── pets_clean.csv
+    ├── pets_inferred.csv
+    ├── pets_prepared.csv
+    └── state_labels.csv
+```
+
+To setup the project, start by unzipping the Technical Assessment zip file:
+
+```bash
+unzip Technical-Assessment-Downloads.zip
+cd "Technical Assessment"
+```
+
+Then, assuming that the uploaded zip file's name is "tan_yi_kai_renoir.zip", run:
+
+```bash
+unzip tan_yi_kai_renoir.zip
+```
+
+This should create a folder called "code" in the folder "Technical Assessment". You should be able to see the 2 folders "code" and "data" right next to each other.
+
+## Installation and Dependencies
+
+My submission uses Python 3.11.7 and has not been validated to work with lower versions of Python. In addition, my submission was developed on Linux and might not work on other operating systems.
+
+cd into "code" to install dependencies.
+
+```bash
+```
+
 For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527), or the correlation table will not appear.
 
 ## Models
