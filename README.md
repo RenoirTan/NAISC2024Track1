@@ -95,6 +95,16 @@ Once this has been setup, you can now generate the profiling report:
 python profiling.py
 ```
 
+## Cleaning the Data
+
+As the given data has many discrepancies, the given "data/pets_prepared.csv" file must be cleaned up first. This is done by "cleanup.ipynb". Run the cells in "cleanup.ipynb" and a file called "data/pets_clean.csv".
+
+Then, copy "data/pets_clean.csv" to "data/pets_inferred.csv". This will allow additional Jupyter notebooks to infer more columns later on.
+
+## Inferring
+
+There are 2 notebooks that are used to infer more columns: "breedfur.ipynb" and "description.ipynb". "breedfur.ipynb" creates 2 additional columns, "ExpectedFurLength" and "ExpectedFurLengthName" while "description.ipynb" infers additional columns like "DescriptionLength", "DescriptionSentiment" and "DescriptionLanguage" that can be used for exploratory data analysis and training the model. These notebooks contain more documentation on their usage.
+
 ## Models
 
 With respect to the project requirements, I could opt to either classify which adoption speed a pet would fall under or to use regression to figure out roughly what a pet's adoption speed would be. Classification would allow me to get a definite answer for a pet's adoption speed but is may be susceptible to the following scenario.
