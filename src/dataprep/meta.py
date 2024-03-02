@@ -21,10 +21,16 @@ BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
 COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"
 STATE_LABELS_PATH = DATA_PATH / "state_labels.csv"
 
+
 SAVED_MODEL_PATH = CODE_PATH / "saved_model"
+
 SKMODEL_PATH = SAVED_MODEL_PATH / "skmodel.pkl"
 SKMODEL_SPEED_PATH = SAVED_MODEL_PATH / "skmodel_speed.pkl"
+SKMODEL_REGRS_PATH = SAVED_MODEL_PATH / "skmodel_regrs.pkl"
+
 SKPREPROCESS_PATH = SAVED_MODEL_PATH / "skpre.pkl"
 TFMODEL_PATH = SAVED_MODEL_PATH / "tfmodel.keras"
 SKPREPROCESS_SPEED_PATH = SAVED_MODEL_PATH / "skpre_speed.pkl"
 TFMODEL_SPEED_PATH = SAVED_MODEL_PATH / "tfmodel_speed.keras"
+SKPREPROCESS_REGRS_PATH = SAVED_MODEL_PATH / "skpre_regrs.pkl"
+TFMODEL_REGRS_PATH = SAVED_MODEL_PATH / "tfmodel_regrs.keras"

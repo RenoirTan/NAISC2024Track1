@@ -4,6 +4,24 @@ For `profiling.py`, make sure that the version of pandas used is 2.0.3 as per [t
 
 ## Models
 
+### Current Models
+
+For scikit-learn `vr`:
+
+```python
+mean_squared_error=1.136858836022136
+mean_absolute_error=0.8928403700225959
+r2_score=0.1924100318614298
+```
+
+For tensorflow `d3`:
+
+```python
+mean_squared_error=1.205319
+mean_absolute_error=0.9054802
+r2_score=0.14377797
+```
+
 ### knn
 
 ```python
