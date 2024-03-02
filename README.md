@@ -89,7 +89,7 @@ pip install -r requirements-ydata.txt
 source venv-ydata/bin/activate
 ```
 
-Once this has been setup, you can now generate the profiling report:
+Once this has been setup, you can now generate the profiling report using the following command. This assumes that you have already run the 2 notebooks listed in [Inferring](#inferring).
 
 ```bash
 python profiling.py
@@ -104,6 +104,10 @@ Then, copy "data/pets_clean.csv" to "data/pets_inferred.csv". This will allow ad
 ## Inferring
 
 There are 2 notebooks that are used to infer more columns: "breedfur.ipynb" and "description.ipynb". "breedfur.ipynb" creates 2 additional columns, "ExpectedFurLength" and "ExpectedFurLengthName" while "description.ipynb" infers additional columns like "DescriptionLength", "DescriptionSentiment" and "DescriptionLanguage" that can be used for exploratory data analysis and training the model. These notebooks contain more documentation on their usage.
+
+## Exploratory Data Analysis
+
+After inferring data, you can now run "eda.ipynb" as well as "profiling.py".
 
 ## Models
 
