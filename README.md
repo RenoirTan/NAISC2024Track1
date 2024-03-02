@@ -22,61 +22,63 @@ mean_absolute_error=0.9054802
 r2_score=0.14377797
 ```
 
-### knn
+### scikit-learn Classifiers
+
+#### knn
 
 ```python
 knn = sklearn.neighbors.KNeighborsClassifier(n_neighbors=1, n_jobs=-1)
 ```
 
-### dt
+#### dt
 
 ```python
 dt = sklearn.tree.DecisionTreeClassifier(random_state=7740)
 ```
 
-### rf
+#### rf
 
 ```python
 rf = sklearn.ensemble.RandomForestClassifier(n_estimators=100, random_state=7740, n_jobs=-1)
 ```
 
-### svc
+#### svc
 
 ```python
 svc = sklearn.svm.SVC(random_state=7740, probability=True)
 ```
 
-### lr
+#### lr
 
 ```python
 lr = sklearn.linear_model.LogisticRegression(random_state=7740, n_jobs=-1, max_iter=1000)
 ```
 
-### lrcv
+#### lrcv
 
 ```python
 lrcv = sklearn.linear_model.LogisticRegressionCV(random_state=7740, n_jobs=-1, max_iter=1000)
 ```
 
-### pcp
+#### pcp
 
 ```python
 pcp = sklearn.linear_model.Perceptron(n_jobs=-1, random_state=7740)
 ```
 
-### rg
+#### rg
 
 ```python
 rg = sklearn.linear_model.RidgeClassifier(random_state=7740)
 ```
 
-### rgcv
+#### rgcv
 
 ```python
 rgcv = sklearn.linear_model.RidgeClassifierCV()
 ```
 
-### vc
+#### vc
 
 ```python
 vc = sklearn.ensemble.VotingClassifier(
@@ -91,7 +93,64 @@ vc = sklearn.ensemble.VotingClassifier(
 )
 ```
 
-### d3
+### scikit-learn Regressors
+
+#### lrrg
+
+```python
+lrrg = sklearn.linear_model.LinearRegression(n_jobs=-1)
+```
+
+#### dtrg
+
+```python
+dtrg = sklearn.tree.DecisionTreeRegressor(random_state=7740)
+```
+
+#### rfrg
+
+```python
+rfrg = sklearn.ensemble.RandomForestRegressor(n_estimators=100, random_state=7740, n_jobs=-1)
+```
+
+#### svr
+
+```python
+svr = sklearn.svm.SVR()
+```
+
+#### lsvr
+
+```python
+lsvr = sklearn.svm.LinearSVR(random_state=7740)
+```
+
+#### ridge
+
+```python
+ridge = sklearn.linear_model.Ridge(random_state=7740)
+```
+
+#### gbr
+
+```python
+gbr = sklearn.ensemble.GradientBoostingRegressor(n_estimators=100, random_state=7740)
+```
+
+#### vr
+
+```python
+vr = sklearn.ensemble.VotingRegressor(
+    estimators=[
+        ("lrrg", lrrg),
+        ("svr", svr),
+        ("gbr", gbr)
+    ],
+    n_jobs=-1
+)
+```
+
+### tensorflow Classifier (d3c)
 
 ```python
 model = tf.keras.models.Sequential([
@@ -106,6 +165,24 @@ model.compile(
     optimizer="adam",
     loss="categorical_crossentropy",
     metrics=["accuracy"]
+)
+```
+
+### tensorflow Regressor (d3r)
+
+```python
+model = tf.keras.models.Sequential([
+    tf.keras.layers.Dense(64, activation="relu"),
+    tf.keras.layers.Dense(64, activation="relu"),
+    tf.keras.layers.Dense(64, activation="relu"),
+    tf.keras.layers.Dropout(0.5),
+    tf.keras.layers.Dense(1),
+])
+
+model.compile(
+    optimizer="adam",
+    loss="mean_squared_error",
+    metrics=["mean_squared_error"]
 )
 ```
 
