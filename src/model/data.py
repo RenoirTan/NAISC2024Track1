@@ -1,3 +1,8 @@
+"""
+Loading of data.
+"""
+
+
 import typing as t
 
 import pandas as pd

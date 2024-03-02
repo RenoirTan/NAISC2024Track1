@@ -1,6 +1,7 @@
 """
-This module converts the *_labels.csv files into dictionaries so that they can
-be used for data sanitisation later down the line.
+This module contains mappings between the values of 2 columns. In addition, some
+functions here can be used to convert *_labels.csv files into dictionaries for
+later use.
 """
 
 
@@ -68,6 +69,31 @@ def create_color_mapper(color_id_to_name: t.Dict[int, str]) -> t.Callable[[int],
 
 # t.Tuple[t.Callable[[int], str | None], t.Callable[[str], int | None
 def create_mapper(names: t.List[str | None]):
+    """
+    Create a mapper between a set of integers to a set of strings as well as its
+    inverse. Any integer which indexes a `None` value in `names` will be treated
+    as invalid value by the generated mapping functions.
+    
+    Example
+    -------
+    
+    For example, if names is
+    `[None, "Healthy", "Minor Injury", "Serious Injury"]`,
+    the numbers 1, 2 and 3 will correspond with "Healthy", "Minor Injury" and
+    "Serious Injury" respectively. When passed into `create_mapper` like so:
+    
+    ```
+    names = [None, "Healthy", "Minor Injury", "Serious Injury"]
+    health_id_to_name, health_name_to_id = create_mapper(names)
+    ```
+    
+    `health_id_to_name` can be used to convert 1 to "Healthy". However, if you
+    called health_id_to_name(0), a ValueError will be raised.
+    
+    Similarly, passing "Healthy" `health_name_to_id` gives you a value of 1,
+    but passing "xX_Gibberish9000_Xx" will give you a ValueError.
+    """
+    
     mapped = {name: index for index, name in enumerate(names) if name is not None}
     valid_ids = set(mapped.values())
     

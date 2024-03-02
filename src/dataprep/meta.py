@@ -1,21 +1,28 @@
+"""
+Useful constants :)
+"""
+
+
 from pathlib import Path
 
 ROOT_PATH = Path(__file__).parents[3].absolute()
 
 CODE_PATH = ROOT_PATH / "code" # current directory for code
 DATA_PATH = ROOT_PATH / "data" # directory for all the csv
-
 ORIG_PETS_PATH = DATA_PATH / "pets_prepared.csv" # the juicy stuff
 CLEAN_PETS_PATH = DATA_PATH / "pets_clean.csv" # cleaned csv
+INFERRED_PETS_PATH = DATA_PATH / "pets_inferred.csv" # csv with additional columns
+DUMMY_PETS_PATH = DATA_PATH / "dummy.csv" # testing data
+
+"""
 # CLEAN_FUR_PETS_PATH = DATA_PATH / "pets_clean_fur.csv" # cleaned csv with "correct" fur length
 # PROCESSED_PETS_PATH = DATA_PATH / "pets_processed.csv" # processed csv
 # PROCESSED_FUR_PETS_PATH = DATA_PATH / "pets_processed_fur.csv" # processed csv with "correct" fur
 # AI_PETS_PATH = DATA_PATH / "pets_ai.csv" # csv used to train model
 # AI_FUR_PETS_PATH = DATA_PATH / "pets_ai_fur.csv" # csv used to train model with "correct" fur
 # DESC_PETS_PATH = DATA_PATH / "pets_desc.csv"
-INFERRED_PETS_PATH = DATA_PATH / "pets_inferred.csv"
 # INFERRED_FUR_PETS_PATH = DATA_PATH / "pets_inferred_fur.csv"
-DUMMY_PETS_PATH = DATA_PATH / "dummy.csv"
+"""
 
 BREED_LABELS_PATH = DATA_PATH / "breed_labels.csv"
 COLOR_LABELS_PATH = DATA_PATH / "color_labels.csv"

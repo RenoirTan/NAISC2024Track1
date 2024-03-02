@@ -1,4 +1,6 @@
 """
+Mappings between breed, colour and state IDs to their names.
+
 These dictionaries were generated from src.dataprep.mappings, so pardon the styling.
 """
 

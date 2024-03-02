@@ -1,3 +1,8 @@
+"""
+Gain greater insight into texts using polyglot and 
+"""
+
+
 from collections import Counter
 import typing as t
 
@@ -28,14 +33,28 @@ def char_weight(c: str) -> int:
 
 
 def text_weighted_length(text: str) -> int:
+    """
+    Return the length of a piece of text, with each character being weighted
+    according to the criteria stipulated in `char_weight`.
+    """
     return sum(map(char_weight, text))
 
 
 def text_sentiment(text: str) -> float:
+    """
+    Geth the sentiment of a piece of text. Values span from -1.0 to 1.0, higher
+    values mean positive sentiment.
+    """
     return TextBlob(text).sentiment[0]
 
 
 def likeliest_language(text: str, allowed_langs: t.Set[str] | None = None) -> str:
+    """
+    Get the likeliest language in a piece of text. `allowed_langs` is a set of
+    languages this function is allowed to detect. If `allowed_langs` is `None`,
+    all languages are allowed. Otherwise, this function checks if the language
+    is in `allowed_langs`, and if it isn't, the "un" language is returned.
+    """
     try:
         detector = Detector(text, quiet=True)
     except UnknownLanguage:
@@ -56,6 +75,12 @@ def detect_language(
     allowed_langs: t.Set[str] | None = None,
     remapping: t.Dict[str, str] | None = None
 ) -> str:
+    """
+    Detect the language in a piece of text. `allowed_langs` is the set of
+    allowed languages, and if set to `None`, all languages are allowed.
+    `remapping` allows you to treat the detection of one language to another.
+    All keys in `remapping` must be allowed in `allowed_langs`.
+    """
     tb = TextBlob(text)
     cnt = Counter()
     for sentence in tb.sentences:
@@ -70,6 +95,10 @@ def detect_language(
 
 
 def detect_allowed_language(text: str) -> str:
+    """
+    Detect allowed languages for this dataset: English, Chinese, Malay and
+    Tamil.
+    """
     al = ALLOWED_LANGS | {"Indonesian"}
     rm = {"Indonesian": "Malay"}
     return detect_language(text, allowed_langs=al, remapping=rm)

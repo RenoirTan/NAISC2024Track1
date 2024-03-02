@@ -1,6 +1,10 @@
 """
 All the functions here find discrepancies between columns and try to resolve
 them.
+
+The functions beginning with "vet_" are known as vetting functions. These
+functions search for discrepancies between columns and return a list of IDs of
+pets with mismatching columns.
 """
 
 

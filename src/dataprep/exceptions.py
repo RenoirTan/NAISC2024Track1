@@ -1,3 +1,8 @@
+"""
+Actions to take when an unexpected event occurs.
+"""
+
+
 import typing as t
 
 

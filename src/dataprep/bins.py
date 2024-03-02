@@ -1,4 +1,7 @@
-import typing as t
+"""
+Convert values to to bins.
+"""
+
 
 from .labels import BREED_IDS, STATE_IDS
 from .exceptions import OobAction, NotFoundAction

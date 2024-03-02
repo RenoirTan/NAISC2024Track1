@@ -1,3 +1,9 @@
+"""
+Manipulate data so that they can be presented using data visualisation tools
+like seaborn.
+"""
+
+
 import typing as t
 
 import pandas as pd
@@ -35,12 +41,19 @@ def calculate_proportions_within_groups(
 
 
 def sorted_count(df: pd.DataFrame, column: str, *, ascending: bool = True) -> pd.DataFrame:
+    """
+    Count the frequency of unique values in a column and sort those counts in
+    ascending or descending order.
+    """
     data = df.groupby(column)[column].value_counts().reset_index()
     return data.sort_values(by="count", ascending=ascending)
 
 
 # https://datatofish.com/confusion-matrix-python/
 def confusion_matrix(df: pd.DataFrame, actual_col: str, predicted_col: str) -> pd.DataFrame:
+    """
+    Get a confusion matrix between 2 variables.
+    """
     return pd.crosstab(
         df[actual_col],
         df[predicted_col],

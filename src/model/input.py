@@ -1,3 +1,8 @@
+"""
+Make inputting data into the models easier.
+"""
+
+
 from dataclasses import dataclass
 import typing as t
 
@@ -49,6 +54,10 @@ def normalized_sentiment(raw: float) -> float:
 
 @dataclass
 class Pet:
+    """
+    Representation of a pet using a dataclass.
+    """
+    
     type: int | str
     age: int
     breed1: int | str
@@ -233,6 +242,11 @@ class Pet:
         
 
 def pets_to_df(pets: t.Iterable[Pet]) -> pd.DataFrame:
+    """
+    Convert a list of pets into a pandas DataFrame. This is what gets passed
+    into the models.
+    """
+    
     return pd.DataFrame({
         "Type": [pet.type for pet in pets],
         "Age": [pet.age for pet in pets],
