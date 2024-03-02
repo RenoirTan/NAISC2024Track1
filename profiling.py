@@ -1,11 +1,12 @@
 from src.dataprep.meta import INFERRED_PETS_PATH
+from src.model.data import CATEGORICAL_COLS
 
 import pandas as pd
 from ydata_profiling import ProfileReport
 
 pets_df = pd.read_csv(INFERRED_PETS_PATH)
 
-subset_df = pets_df[[
+SELECTED_COLUMNS = {
     "Adopted",
     "AdoptionSpeed",
     "Age",
@@ -34,7 +35,20 @@ subset_df = pets_df[[
     "Type",
     "Vaccinated",
     "VideoAmt"
-]]
+}
 
-profile = ProfileReport(subset_df, title="Profiling Report", explorative=True)
+type_schema = {
+    column: "categorical"
+    for column in SELECTED_COLUMNS
+    if column in CATEGORICAL_COLS
+}
+
+subset_df = pets_df[list(SELECTED_COLUMNS)]
+
+profile = ProfileReport(
+    subset_df,
+    title="Pets EDA",
+    explorative=True,
+    type_schema=type_schema
+)
 profile.to_file("report.html")

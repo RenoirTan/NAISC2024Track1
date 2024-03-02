@@ -125,6 +125,7 @@ CATEGORICAL_COLS = {
     "NameorNO",
     "Adopted",
     "AdoptedName",
+    "DescriptionPositive",
     "DescriptionLanguage",
     "DescriptionLengthBins",
 }
