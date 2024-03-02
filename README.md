@@ -170,9 +170,9 @@ For testing purposes, you may use the tensorflow "speed regressor" model. If it 
 For scikit-learn `vr` (speed regression):
 
 ```python
-mean_squared_error=1.136833782652686
-mean_absolute_error=0.8928150346910755
-r2_score=0.19242782901371913
+mean_squared_error=1.1368411885883494
+mean_absolute_error=0.8928324335522365
+r2_score=0.19242256806208902
 ```
 
 `rf` (speed classification):
@@ -184,9 +184,9 @@ accuracy=0.41080360120040016
 `rf` (binary classification):
 
 ```python
-sensitivity=0.9418282548476454
-specificity=0.3085234093637455
-accuracy=0.7659219739913304
+sensitivity=0.938134810710988
+specificity=0.31932773109243695
+accuracy=0.7662554184728243
 ```
 
 For tensorflow `d3r` (speed regression):
@@ -228,7 +228,7 @@ dt = sklearn.tree.DecisionTreeClassifier(random_state=7740)
 #### rf
 
 ```python
-rf = sklearn.ensemble.RandomForestClassifier(n_estimators=100, random_state=7740, n_jobs=-1)
+rf = sklearn.ensemble.RandomForestClassifier(n_estimators=50, random_state=7740, n_jobs=-1)
 ```
 
 #### svc
