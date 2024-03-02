@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "renoir-naisc2024-t1"
+version = "0.1.0"
+description = "My code for NAISC 2024 Track 1"
+authors = ["RenoirTan <renoirtan2005@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+pandas = "^2.2.1"
+seaborn = "^0.13.2"
+scikit-learn = "^1.4.1.post1"
+textblob = "^0.18.0.post0"
+polyglot = "^16.7.4"
+pycld2 = "^0.41"
+pyicu = "^2.12"
+tensorflow = {extras = ["and-cuda"], version = "^2.15.0.post1"}
+ipykernel = "^6.29.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

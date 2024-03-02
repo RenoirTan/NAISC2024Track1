@@ -163,3 +163,4 @@ venv-ydata/
 venv-tf/
 
 saved_model/
+saved_model copy/

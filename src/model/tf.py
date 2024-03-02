@@ -64,15 +64,15 @@ def load_preprocessor(
 
 
 def load_binary_model():
-    return tf.keras.saving.load_model(str(TFMODEL_PATH))
+    return tf.keras.models.load_model(str(TFMODEL_PATH))
 
 
 def load_speed_model():
-    return tf.keras.saving.load_model(str(TFMODEL_SPEED_PATH))
+    return tf.keras.models.load_model(str(TFMODEL_SPEED_PATH))
 
 
 def load_regrs_model():
-    return tf.keras.saving.load_model(str(TFMODEL_REGRS_PATH))
+    return tf.keras.models.load_model(str(TFMODEL_REGRS_PATH))
 
 
 def load_model(model_type: ModelType = "binary", model_output: ModelOutput = "classifier"):
@@ -85,7 +85,7 @@ def load_model(model_type: ModelType = "binary", model_output: ModelOutput = "cl
 
 
 def transform(col_trans: ColumnTransformer, pets_df: pd.DataFrame):
-    return col_trans.transform(pets_df)
+    return col_trans.transform(pets_df).toarray()
 
 
 def predict_classifier(model, transformed_evidence) -> t.List[t.Tuple[int, np.ndarray]]:
