@@ -1,5 +1,12 @@
 # National AI Student Challenge 2024 (Track 1)
 
+## Personal Information
+
+Name: Tan Yi Kai Renoir
+Email: renoirtan2005@gmail.com
+
+## Introduction
+
 This is my submission for NAISC 2024's Track 1, where we are supposed to predict pet adoption rate and better understand adopter's preferences.
 
 My project uses `seaborn` for data visualisation and `ydata-profiling` for a quick and easy way of obtaining multivariate data like correlation data. To predict the speed at which a pet is adopted, I have created 2 models using `scikit-learn` and `tensorflow`. More details on these models will be provided below.
@@ -12,27 +19,24 @@ This project assumes the following structure. There are 2 folders, `code` which 
 ```
 .
 ├── code
-│   ├── breedfur.ipynb
-│   ├── cleanup.ipynb
-│   ├── deepmodel.ipynb
-│   ├── description.ipynb
-│   ├── dummy.ipynb
-│   ├── eda.ipynb
-│   ├── input_sk.ipynb
-│   ├── input_tf.ipynb
-│   ├── model.ipynb
-│   ├── old
-│   ├── performance.xlsx
-│   ├── profiling.py
-│   ├── README.md
-│   ├── report.html
-│   ├── requirements-tf.txt
-│   ├── requirements.txt
-│   ├── requirements-ydata.txt
-│   ├── saved_model
-│   ├── src
-│   ├── venv
-│   └── venv-ydata
+│   ├── breedfur.ipynb # Infer additional details on expected fur length
+│   ├── cleanup.ipynb # Clean up pets_prepared.csv
+│   ├── deepmodel.ipynb # Tensorflow model
+│   ├── description.ipynb # Infer additional details from the description of each pet
+│   ├── dummy.ipynb # Test the models using dummy data
+│   ├── eda.ipynb # Exploratory data analysis
+│   ├── input_sk.ipynb # Test the scikit-learn model using one pet
+│   ├── input_tf.ipynb # Test the tensorflow model using one pet
+│   ├── model.ipynb # Scikit-learn model
+│   ├── performance.xlsx # Performance report
+│   ├── profiling.py # Creates a profiling report using ydata-profiling
+│   ├── README.md # Provides details of my project
+│   ├── report.html # ydata-profiling report
+│   ├── pyproject.toml # Dependency management
+│   ├── poetry.lock # Dependency management
+│   ├── requirements-ydata.txt # For ydata-profiling
+│   ├── saved_model # All models used
+│   ├── src # Utility modules used to develop this project
 └── data
     ├── breed_labels.csv
     ├── color_labels.csv
@@ -72,6 +76,8 @@ This should create a folder called "code" in the folder "Technical Assessment". 
 
 My submission uses Python 3.11.7 and has not been validated to work with lower versions of Python. In addition, my submission was developed on Linux and might not work on other operating systems.
 
+You will also need VS Code to run the Jupyter notebooks as it is able to use the required virtual environments.
+
 I also trained my models on an Nvidia GPU, so you may want to install the appropriate libraries for cuda.
 
 cd into "code" to install dependencies.
@@ -89,7 +95,7 @@ Once this is done, a virtual environment will be created in the folder ".venv". 
 
 ### ydata-profiling
 
-ydata-profiling is not compatible with `pandas>=2.1` as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527). As a result, another virtual environment must be created to use ydata-profiling.
+ydata-profiling is not compatible with `pandas>=2.1` as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527). As a result, another virtual environment **must** be created to use ydata-profiling.
 
 ```bash
 python -m venv venv-ydata
@@ -122,6 +128,8 @@ After inferring data, you can now run "eda.ipynb" as well as "profiling.py".
 "eda.ipynb" should contain graphs showing the distribution of pets within each criterion and the adoption rate for each category.
 
 "profiling.py" uses `ydata-profiling` to generate a file called "report.html" that crucially has correlation and association data between variables. Some association and correlation data will be referred to in "eda.ipynb". However, since most association and correlation coefficients are weak, I will only refer to some of those coefficients if they are significant enough.
+
+Most of the exploratory data analysis is done in `eda.ipynb`. However, the main gist is that there is very little correlation between most features and the speed at which a pet gets adopted or whether it gets adopted by day 100. Only sterilisation and age seem to have some correlation but it is still not very strong. To try and increase the amount of data the model has to work with, I created columns for expected fur length based on breed as well description metadata.
 
 ## Models
 
@@ -165,9 +173,17 @@ The tensorflow models and their corresponding preprocessing steps are loaded in 
 
 For testing purposes, you may use the tensorflow "speed regressor" model. If it cannot be run, you can fallback to the scikit-learn "speed regressor" model. See "input_tf.ipynb" and "input_sk.ipynb" for an example of how the models can be imported.
 
+### Performance metrics
+
+For classifier models, I am using accuracy as the metric. For tensorflow models, the loss is calculated using `categorical_crossentropy`.
+
+For regressor models, mean squared error, mean absolute error and R2 score are used. Mean squared error is used as the loss.
+
+Performance data can be found in `performance.xlsx`.
+
 ### Current Models
 
-For scikit-learn `vr` (speed regression):
+For scikit-learn speed regression, the `vr` model is used. It currently performs the best among the scikit-learn models, with a low MSE score and high R2 score.
 
 ```python
 mean_squared_error=1.1368411885883494
@@ -189,7 +205,7 @@ specificity=0.31932773109243695
 accuracy=0.7662554184728243
 ```
 
-For tensorflow `d3r` (speed regression):
+For tensorflow speed regression `d3r` is used:
 
 ```python
 mean_squared_error=1.1999121
@@ -505,7 +521,7 @@ The performance report for different models can be found in `./performance.xlsx`
 
 Given the low correlation and association between the different variables and a pet's adoption rate, as well as the low accuracy (around 40% for classifier models) and high error of the models (>1 MSE for regressors), the models should only be used to supplement other methods of determining pet adoption rates, such as by consulting experienced and/or trained staff.
 
-Although the models have low accuracy, they could be used to determine which animal listings should be more prominently featured or promoted so that they can find a home quicker instead of never being adopted. However, the models should not be used to determine the order in which pets are listed on a page, but rather, a few animals which are not likely to be adopted can be inserted on the web page together with other listings.
+Although the models have low accuracy, they could be used to determine which animal listings should be more prominently featured or promoted so that they can find a home quicker instead of never being adopted. However, the models should not be used to determine the order in which pets are listed on a page, but rather, listings of animals which were predicted to not be adopted can be interspersed with other listings so more awareness can be raised about them, hopefully increasing their chance of adoption.
 
 ## References
 
