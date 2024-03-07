@@ -16,6 +16,7 @@ pycld2 = "^0.41"
 pyicu = "^2.12"
 tensorflow = {extras = ["and-cuda"], version = "^2.15.0.post1"}
 ipykernel = "^6.29.3"
+jupyter = "^1.0.0"
 
 [build-system]
 requires = ["poetry-core"]

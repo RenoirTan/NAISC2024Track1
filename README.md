@@ -21,13 +21,13 @@ This project assumes the following structure. There are 2 folders, `code` which 
 ├── code
 │   ├── breedfur.ipynb # Infer additional details on expected fur length
 │   ├── cleanup.ipynb # Clean up pets_prepared.csv
-│   ├── deepmodel.ipynb # Tensorflow model
+│   ├── deepmodel.ipynb # Tensorflow model training
 │   ├── description.ipynb # Infer additional details from the description of each pet
 │   ├── dummy.ipynb # Test the models using dummy data
 │   ├── eda.ipynb # Exploratory data analysis
 │   ├── input_sk.ipynb # Test the scikit-learn model using one pet
 │   ├── input_tf.ipynb # Test the tensorflow model using one pet
-│   ├── model.ipynb # Scikit-learn model
+│   ├── model.ipynb # Scikit-learn model training
 │   ├── performance.xlsx # Performance report
 │   ├── profiling.py # Creates a profiling report using ydata-profiling
 │   ├── README.md # Provides details of my project
@@ -76,8 +76,6 @@ This should create a folder called "code" in the folder "Technical Assessment". 
 
 My submission uses Python 3.11.7 and has not been validated to work with lower versions of Python. In addition, my submission was developed on Linux and might not work on other operating systems.
 
-You will also need VS Code to run the Jupyter notebooks as it is able to use the required virtual environments.
-
 I also trained my models on an Nvidia GPU, so you may want to install the appropriate libraries for cuda.
 
 cd into "code" to install dependencies.
@@ -93,23 +91,13 @@ poetry shell
 
 Once this is done, a virtual environment will be created in the folder ".venv". You can direct VSCode to use this virtual environment to run the Jupyter notebooks.
 
-### ydata-profiling
+### Running
 
-ydata-profiling is not compatible with `pandas>=2.1` as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527). As a result, another virtual environment **must** be created to use ydata-profiling.
+Most entry points are actually just jupyter notebooks. To start a suitable jupyter server, you can run `run.sh`, after which, your browser should show a website where you can run all of the notebooks in this repo. You can refer to the [directory structure](#directory-structure) to what each of the notebooks do.
 
-```bash
-python -m venv venv-ydata
-pip install -r requirements-ydata.txt
+The notebooks allow you to tweak settings by modifying variables. Documentation for what each variable controls and their allowed values are detailed in the notebooks themselves.
 
-# activate the virtual environment
-source venv-ydata/bin/activate
-```
-
-Once this has been setup, you can now generate the profiling report using the following command. This assumes that you have already run the 2 notebooks listed in [Inferring](#inferring).
-
-```bash
-python profiling.py
-```
+Please follow the following sections as a guideline to running the clean up, exploratory data analysis and model training.
 
 ## Cleaning the Data
 
@@ -130,6 +118,24 @@ After inferring data, you can now run "eda.ipynb" as well as "profiling.py".
 "profiling.py" uses `ydata-profiling` to generate a file called "report.html" that crucially has correlation and association data between variables. Some association and correlation data will be referred to in "eda.ipynb". However, since most association and correlation coefficients are weak, I will only refer to some of those coefficients if they are significant enough.
 
 Most of the exploratory data analysis is done in `eda.ipynb`. However, the main gist is that there is very little correlation between most features and the speed at which a pet gets adopted or whether it gets adopted by day 100. Only sterilisation and age seem to have some correlation but it is still not very strong. To try and increase the amount of data the model has to work with, I created columns for expected fur length based on breed as well description metadata.
+
+### ydata-profiling
+
+ydata-profiling is not compatible with `pandas>=2.1` as per [this issue](https://github.com/ydataai/ydata-profiling/issues/1527). As a result, another virtual environment **must** be created to use ydata-profiling.
+
+```bash
+python -m venv venv-ydata
+pip install -r requirements-ydata.txt
+
+# activate the virtual environment
+source venv-ydata/bin/activate
+```
+
+Once this has been setup, you can now generate the profiling report using the following command. This assumes that you have already run the 2 notebooks listed in [Inferring](#inferring).
+
+```bash
+python profiling.py
+```
 
 ## Models
 
