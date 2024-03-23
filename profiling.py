@@ -59,4 +59,4 @@ profile = ProfileReport(
         "pearson": {"calculate": True}
     }
 )
-profile.to_file("report.html")
+profile.to_file("report2.html")
